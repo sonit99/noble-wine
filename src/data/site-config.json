@@ -1,0 +1,55 @@
+{
+  "companyName": "CÔNG TY TNHH NOBLE WINE",
+  "brandName": "NOBLE WINE",
+  "tagline": "Rượu Vang & Rượu Mạnh Nhập Khẩu Chính Hãng",
+  "domain": "https://noblewine.vn",
+  "logoUrl": "",
+  "faviconUrl": "",
+  "hotline1": "0914 883 779",
+  "hotline2": "0982 029 766",
+  "zaloPhone": "0914883779",
+  "zaloUrl": "https://zalo.me/0914883779",
+  "messengerUrl": "#",
+  "fanpageUrl": "#",
+  "email": "contact@noblewine.vn",
+  "taxNote": "Giá bán chưa bao gồm thuế GTGT (VAT)",
+  "legalNotice": "Sản phẩm không dành cho người dưới 18 tuổi và phụ nữ đang mang thai. Thưởng thức có trách nhiệm — đã uống rượu bia không lái xe!",
+  "heroBanners": [
+    {
+      "id": "banner-1",
+      "title": "BỘ SƯU TẬP RƯỢU VANG & WHISKY NHẬP KHẨU CHÍNH HÃNG",
+      "subtitle": "Tuyển chọn tinh hoa vang Ý, vang Pháp Grand Cru, vang Chile, Champagne & Whisky Nhật Bản - Scotland.",
+      "ctaText": "Khám phá danh mục",
+      "ctaHref": "/danh-muc/tat-ca",
+      "imageUrl": ""
+    },
+    {
+      "id": "banner-2",
+      "title": "QUÀ TẶNG DOANH NGHIỆP & HỘP QUÀ RƯỢU VANG CAO CẤP",
+      "subtitle": "Thiết kế hộp quà sang trọng theo ngân sách, hỗ trợ xuất hóa đơn VAT & giao hàng tận nơi toàn quốc.",
+      "ctaText": "Xem giải pháp quà tặng",
+      "ctaHref": "/danh-muc/qua-tang",
+      "imageUrl": ""
+    }
+  ],
+  "showrooms": [
+    {
+      "id": "hn",
+      "name": "Showroom Noble Wine Hà Nội",
+      "city": "Hà Nội",
+      "address": "Số 6 Phố Dịch Vọng Hậu, P. Cầu Giấy, Hà Nội",
+      "phone": "0914 883 779",
+      "hours": "08:30 - 21:30 (Tất cả các ngày trong tuần)",
+      "mapQuery": "Số 6 Phố Dịch Vọng Hậu, Cầu Giấy, Hà Nội"
+    },
+    {
+      "id": "hcm",
+      "name": "Showroom Noble Wine TP. Hồ Chí Minh",
+      "city": "TP. Hồ Chí Minh",
+      "address": "49 Nguyễn Hữu Cảnh, P. Thạnh Mỹ Tây, TP. HCM",
+      "phone": "0982 029 766",
+      "hours": "08:30 - 21:30 (Tất cả các ngày trong tuần)",
+      "mapQuery": "49 Nguyễn Hữu Cảnh, Bình Thạnh, TP. Hồ Chí Minh"
+    }
+  ]
+}

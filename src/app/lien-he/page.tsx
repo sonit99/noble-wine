@@ -1,0 +1,100 @@
+import Link from "next/link";
+import { ChevronRight, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { getSiteConfig } from "@/lib/data";
+import ConsultationForm from "@/components/ConsultationForm";
+
+export const dynamic = "force-dynamic";
+
+export default function ContactPage() {
+  const config = getSiteConfig();
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-6">
+      <nav className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
+        <Link href="/" className="hover:text-[#b30000]">
+          Trang chủ
+        </Link>
+        <ChevronRight className="h-3.5 w-3.5" />
+        <span className="font-semibold text-gray-900">Hệ thống Showroom &amp; Liên hệ</span>
+      </nav>
+
+      <div className="rounded-xl border border-gray-200 bg-white p-6 md:p-8">
+        <h1 className="text-2xl font-extrabold uppercase text-[#b30000]">
+          Hệ Thống Showroom &amp; Liên Hệ {config.brandName}
+        </h1>
+        <p className="mt-1 text-sm text-gray-600">
+          {config.companyName} — Chuyên phân phối rượu vang và rượu mạnh nhập khẩu chính hãng.
+        </p>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {config.showrooms.map((s) => (
+            <div
+              key={s.id}
+              className="rounded-xl border border-gray-200 bg-gray-50 p-5"
+            >
+              <span className="rounded bg-[#b30000] px-2.5 py-0.5 text-xs font-bold text-white">
+                {s.city}
+              </span>
+              <h2 className="mt-2 text-lg font-bold text-gray-900">{s.name}</h2>
+              <div className="mt-3 space-y-2.5 text-sm text-gray-700">
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b30000]" />
+                  <span>{s.address}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0 text-[#b30000]" />
+                  <a
+                    href={`tel:${s.phone.replace(/\s+/g, "")}`}
+                    className="font-bold text-[#b30000] hover:underline"
+                  >
+                    {s.phone}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 shrink-0 text-gray-500" />
+                  <span>{s.hours}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-3">
+            <h3 className="text-base font-bold uppercase text-gray-900">
+              Kênh hỗ trợ trực tuyến
+            </h3>
+            <p className="text-sm text-gray-600">
+              Đội ngũ tư vấn của Noble Wine sẵn sàng hỗ trợ chọn rượu theo khẩu vị, ngân sách và báo giá doanh nghiệp.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={config.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-lg bg-[#0068ff] px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Chat Zalo: {config.zaloPhone}</span>
+              </a>
+              <a
+                href={`tel:${config.hotline1.replace(/\s+/g, "")}`}
+                className="flex items-center gap-2 rounded-lg bg-[#b30000] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#880000]"
+              >
+                <Phone className="h-4 w-4" />
+                <span>Hotline: {config.hotline1}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <ConsultationForm
+              productName="Tư vấn chung / Đặt hàng tại Showroom"
+              productSlug="lien-he"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

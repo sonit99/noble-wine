@@ -1,0 +1,56 @@
+[
+  {
+    "id": "news-1",
+    "slug": "bi-quyet-chon-ruou-vang-y-primitivo-ngon-chuan-vi",
+    "title": "Bí quyết chọn rượu vang Ý Primitivo ngon chuẩn vị theo từng phân khúc giá",
+    "category": "Kiến thức rượu vang",
+    "excerpt": "Primitivo di Manduria và Puglia luôn nằm trong top bán chạy nhờ hương vị đậm đà, nồng độ cao dễ hợp khẩu vị người Việt.",
+    "publishedAt": "2026-12-05",
+    "image": "",
+    "content": [
+      "Giống nho Primitivo vùng Puglia (miền Nam nước Ý) nổi tiếng với lượng đường tự nhiên cao, tạo nên những chai vang đỏ có màu sắc đậm sâu, nồng độ cồn từ 14.5% đến 18% và hậu vị ngọt nhẹ quyến rũ.",
+      "Với phân khúc phổ thông dưới 500.000đ, các dòng IGP như Torre Serra Primitivo mang lại sự cân bằng dễ uống cho bữa tiệc đông người.",
+      "Ở phân khúc cao cấp từ 1.200.000đ trở lên (như Roi Viola, Argivo Riserva hay Colosseum Primitivo 18%), rượu được ủ kỹ trong thùng gỗ sồi, phù hợp để tiếp khách VIP hoặc làm quà biếu sang trọng."
+    ]
+  },
+  {
+    "id": "news-2",
+    "slug": "phan-biet-vang-phap-saint-emilion-grand-cru-va-grand-cru-classe",
+    "title": "Phân biệt vang Pháp Saint-Émilion Grand Cru và Grand Cru Classé",
+    "category": "Văn hóa thưởng thức",
+    "excerpt": "Hiểu đúng hệ thống phân hạng danh giá tại bờ phải Bordeaux để chọn đúng chai vang Pháp đẳng cấp cho dịp đặc biệt.",
+    "publishedAt": "2026-12-01",
+    "image": "",
+    "content": [
+      "Saint-Émilion là một trong những vùng vang lâu đời nhất nước Pháp với giống nho chủ đạo là Merlot và Cabernet Franc.",
+      "Saint-Émilion Grand Cru là phân hạng kiểm soát chặt chẽ về sản lượng và thời gian ủ trước khi xuất xưởng. Trong khi đó, Saint-Émilion Grand Cru Classé (như Chateau Cap de Mourlin hay Chateau Grand Corbin) là danh hiệu đỉnh cao được đánh giá lại định kỳ cho những lâu đài xuất sắc nhất."
+    ]
+  },
+  {
+    "id": "news-3",
+    "slug": "huong-dan-bao-quan-va-nhiet-do-uop-lanh-ruou-vang-chuan-sommelier",
+    "title": "Nhiệt độ ướp lạnh & thời gian thở (Decanter) chuẩn cho từng dòng rượu vang",
+    "category": "Hướng dẫn bảo quản",
+    "excerpt": "Thưởng thức đúng nhiệt độ giúp hương thơm trái cây và độ cân bằng của rượu vang bung tỏa trọn vẹn nhất.",
+    "publishedAt": "2026-11-26",
+    "image": "",
+    "content": [
+      "Champagne và vang nổ Prosecco nên được ướp lạnh sâu ở 6°C – 8°C để giữ độ tươi mát và bọt ga mịn.",
+      "Vang trắng (Chardonnay, Malvasia) và vang ngọt Moscato D'Asti ngon nhất ở 8°C – 12°C.",
+      "Vang đỏ đậm (Primitivo, Amarone, Saint-Émilion Grand Cru) nên phục vụ ở 16°C – 18°C và cho thở trong bình Decanter 20–45 phút trước khi uống."
+    ]
+  },
+  {
+    "id": "news-4",
+    "slug": "whisky-nhat-ban-matsui-the-kurayoshi-co-gi-dac-biet",
+    "title": "Whisky Nhật Bản Matsui & The Kurayoshi: Nghệ thuật chưng cất bên núi Daisen",
+    "category": "Thế giới Whisky",
+    "excerpt": "Khám phá lý do dòng Whisky từ nhà Matsui Shuzo được giới sưu tầm săn đón nhờ nguồn nước suối tinh khiết và thùng ủ Sakura.",
+    "publishedAt": "2026-11-20",
+    "image": "",
+    "content": [
+      "Nằm tại tỉnh Tottori dưới chân núi Daisen, nhà máy chưng cất Matsui Shuzo nổi tiếng với việc sử dụng nguồn nước ngầm tự nhiên cực kỳ mềm và tinh khiết.",
+      "Bên cạnh các dòng Pure Malt 12 năm và 18 năm tuổi, Matsui còn gây tiếng vang với phiên bản ủ thùng gỗ hoa anh đào (Sakura Cask) và thùng rượu vang (Wine Cask) mang đậm bản sắc Nhật Bản."
+    ]
+  }
+]
