@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { Product, SiteConfig } from "@/types";
 import { formatPrice } from "@/lib/format";
-import { DICT, CATEGORY_LABELS_I18N, type Lang } from "@/lib/i18n";
+import { DICT, CATEGORY_LABELS_I18N, getCompanyName, type Lang } from "@/lib/i18n";
 
 interface Props {
   config: SiteConfig;
@@ -252,7 +252,7 @@ export default function Header({ config, products, lang }: Props) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5">
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline font-medium text-amber-200">
-              {config.companyName} — {t.taxNote}
+              {getCompanyName(config, lang)} — {t.taxNote}
             </span>
             <span className="sm:hidden font-medium text-amber-200">
               {config.brandName} — {t.taglineShort}
@@ -458,7 +458,7 @@ export default function Header({ config, products, lang }: Props) {
             <div key={item.label} className="group relative">
               <Link
                 href={item.href}
-                className="flex items-center gap-1 px-3 py-3 text-[12.5px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]"
+                className="flex items-center gap-1 whitespace-nowrap px-3 py-3 text-[12px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]"
               >
                 <span>{item.label}</span>
                 {item.children && <ChevronDown className="h-3.5 w-3.5 opacity-80" />}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronRight, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 import { getSiteConfig } from "@/lib/data";
 import { getServerLang } from "@/lib/lang-server";
-import { DICT } from "@/lib/i18n";
+import { DICT, getCompanyName, translateShowroom } from "@/lib/i18n";
 import ConsultationForm from "@/components/ConsultationForm";
 
 export const dynamic = "force-dynamic";
@@ -28,40 +28,43 @@ export default async function ContactPage() {
           {config.brandName}
         </h1>
         <p className="mt-1 text-sm text-gray-600">
-          {config.companyName} — {t.taglineShort}
+          {getCompanyName(config, lang)} — {t.taglineShort}
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {config.showrooms.map((s) => (
-            <div
-              key={s.id}
-              className="rounded-xl border border-gray-200 bg-gray-50 p-5"
-            >
-              <span className="rounded bg-[#b30000] px-2.5 py-0.5 text-xs font-bold text-white">
-                {s.city}
-              </span>
-              <h2 className="mt-2 text-lg font-bold text-gray-900">{s.name}</h2>
-              <div className="mt-3 space-y-2.5 text-sm text-gray-700">
-                <div className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b30000]" />
-                  <span>{s.address}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 shrink-0 text-[#b30000]" />
-                  <a
-                    href={`tel:${s.phone.replace(/\s+/g, "")}`}
-                    className="font-bold text-[#b30000] hover:underline"
-                  >
-                    {s.phone}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0 text-gray-500" />
-                  <span>{s.hours}</span>
+          {config.showrooms.map((raw) => {
+            const s = translateShowroom(raw, lang);
+            return (
+              <div
+                key={s.id}
+                className="rounded-xl border border-gray-200 bg-gray-50 p-5"
+              >
+                <span className="rounded bg-[#b30000] px-2.5 py-0.5 text-xs font-bold text-white">
+                  {s.city}
+                </span>
+                <h2 className="mt-2 text-lg font-bold text-gray-900">{s.name}</h2>
+                <div className="mt-3 space-y-2.5 text-sm text-gray-700">
+                  <div className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b30000]" />
+                    <span>{s.address}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 shrink-0 text-[#b30000]" />
+                    <a
+                      href={`tel:${s.phone.replace(/\s+/g, "")}`}
+                      className="font-bold text-[#b30000] hover:underline"
+                    >
+                      {s.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 shrink-0 text-gray-500" />
+                    <span>{s.hours}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">

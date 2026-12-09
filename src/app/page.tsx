@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { getNews, getProducts, getSiteConfig } from "@/lib/data";
 import { getServerLang } from "@/lib/lang-server";
-import { DICT } from "@/lib/i18n";
+import { DICT, translateNewsArticle, translateShowroom } from "@/lib/i18n";
 import ProductCard from "@/components/ProductCard";
 import HeroBannerSlider from "@/components/HeroBannerSlider";
 
@@ -36,102 +36,102 @@ export default async function HomePage() {
   const quickFilters =
     lang === "en"
       ? [
-          { label: "Under 500,000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
-          {
-            label: "500,000đ – 1M",
-            href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
-          },
-          {
-            label: "1M – 2M",
-            href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
-          },
-          { label: "Luxury Over 2M", href: "/danh-muc/tat-ca?minPrice=2000000" },
-          { label: "High ABV ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
-          { label: "White & Sweet Wines", href: "/danh-muc/tat-ca?type=vang-trang" },
-          { label: "Magnum 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
-        ]
+        { label: "Under 500,000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
+        {
+          label: "500,000đ – 1M",
+          href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
+        },
+        {
+          label: "1M – 2M",
+          href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
+        },
+        { label: "Luxury Over 2M", href: "/danh-muc/tat-ca?minPrice=2000000" },
+        { label: "High ABV ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
+        { label: "White & Sweet Wines", href: "/danh-muc/tat-ca?type=vang-trang" },
+        { label: "Magnum 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
+      ]
       : [
-          { label: "Dưới 500.000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
-          {
-            label: "500.000đ – 1 Triệu",
-            href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
-          },
-          {
-            label: "1 – 2 Triệu",
-            href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
-          },
-          { label: "Cao cấp trên 2 Triệu", href: "/danh-muc/tat-ca?minPrice=2000000" },
-          { label: "Vang Nồng Độ ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
-          { label: "Vang Trắng & Ngọt", href: "/danh-muc/tat-ca?type=vang-trang" },
-          { label: "Chai Lớn 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
-        ];
+        { label: "Dưới 500.000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
+        {
+          label: "500.000đ – 1 Triệu",
+          href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
+        },
+        {
+          label: "1 – 2 Triệu",
+          href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
+        },
+        { label: "Cao cấp trên 2 Triệu", href: "/danh-muc/tat-ca?minPrice=2000000" },
+        { label: "Vang Nồng Độ ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
+        { label: "Vang Trắng & Ngọt", href: "/danh-muc/tat-ca?type=vang-trang" },
+        { label: "Chai Lớn 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
+      ];
 
   const sections =
     lang === "en"
       ? [
-          {
-            title: "Italian Wines",
-            subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
-            href: "/danh-muc/vang-y",
-            items: vangY,
-          },
-          {
-            title: "French Wines (Bordeaux & Saint-Émilion)",
-            subtitle: "Prestigious Grand Cru & Grand Cru Classé estates",
-            href: "/danh-muc/vang-phap",
-            items: vangPhap,
-          },
-          {
-            title: "Chilean Wines",
-            subtitle: "Esfuerzo Del Campo Cabernet Sauvignon Collection",
-            href: "/danh-muc/vang-chile",
-            items: vangChile,
-          },
-          {
-            title: "Champagne & Sparkling Wines",
-            subtitle: "Victoire Champagne (France) & Collalto Prosecco (Italy)",
-            href: "/danh-muc/champagne-vang-no",
-            items: champagne,
-          },
-          {
-            title: "Spirits & Fine Whisky",
-            subtitle: "Matsui / Kurayoshi Japanese Whisky & Scottish Single Malt",
-            href: "/danh-muc/ruou-manh",
-            items: ruouManh,
-          },
-        ]
+        {
+          title: "Italian Wines",
+          subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
+          href: "/danh-muc/vang-y",
+          items: vangY,
+        },
+        {
+          title: "French Wines (Bordeaux & Saint-Émilion)",
+          subtitle: "Prestigious Grand Cru & Grand Cru Classé estates",
+          href: "/danh-muc/vang-phap",
+          items: vangPhap,
+        },
+        {
+          title: "Chilean Wines",
+          subtitle: "Esfuerzo Del Campo Cabernet Sauvignon Collection",
+          href: "/danh-muc/vang-chile",
+          items: vangChile,
+        },
+        {
+          title: "Champagne & Sparkling Wines",
+          subtitle: "Victoire Champagne (France) & Collalto Prosecco (Italy)",
+          href: "/danh-muc/champagne-vang-no",
+          items: champagne,
+        },
+        {
+          title: "Spirits & Fine Whisky",
+          subtitle: "Matsui / Kurayoshi Japanese Whisky & Scottish Single Malt",
+          href: "/danh-muc/ruou-manh",
+          items: ruouManh,
+        },
+      ]
       : [
-          {
-            title: "Rượu Vang Ý Nhập Khẩu",
-            subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
-            href: "/danh-muc/vang-y",
-            items: vangY,
-          },
-          {
-            title: "Rượu Vang Pháp (Bordeaux & Saint-Émilion)",
-            subtitle: "Phân hạng Grand Cru & Grand Cru Classé trứ danh",
-            href: "/danh-muc/vang-phap",
-            items: vangPhap,
-          },
-          {
-            title: "Rượu Vang Chile",
-            subtitle: "Bộ sưu tập Esfuerzo Del Campo Cabernet Sauvignon",
-            href: "/danh-muc/vang-chile",
-            items: vangChile,
-          },
-          {
-            title: "Champagne & Rượu Vang Nổ",
-            subtitle: "Victoire Champagne Pháp & Collalto Prosecco Ý",
-            href: "/danh-muc/champagne-vang-no",
-            items: champagne,
-          },
-          {
-            title: "Rượu Mạnh & Whisky Tuyển Chọn",
-            subtitle: "Whisky Nhật Bản Matsui / Kurayoshi & Single Malt Scotland",
-            href: "/danh-muc/ruou-manh",
-            items: ruouManh,
-          },
-        ];
+        {
+          title: "Rượu Vang Ý Nhập Khẩu",
+          subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
+          href: "/danh-muc/vang-y",
+          items: vangY,
+        },
+        {
+          title: "Rượu Vang Pháp (Bordeaux & Saint-Émilion)",
+          subtitle: "Phân hạng Grand Cru & Grand Cru Classé trứ danh",
+          href: "/danh-muc/vang-phap",
+          items: vangPhap,
+        },
+        {
+          title: "Rượu Vang Chile",
+          subtitle: "Bộ sưu tập Esfuerzo Del Campo Cabernet Sauvignon",
+          href: "/danh-muc/vang-chile",
+          items: vangChile,
+        },
+        {
+          title: "Champagne & Rượu Vang Nổ",
+          subtitle: "Victoire Champagne Pháp & Collalto Prosecco Ý",
+          href: "/danh-muc/champagne-vang-no",
+          items: champagne,
+        },
+        {
+          title: "Rượu Mạnh & Whisky Tuyển Chọn",
+          subtitle: "Whisky Nhật Bản Matsui / Kurayoshi & Single Malt Scotland",
+          href: "/danh-muc/ruou-manh",
+          items: ruouManh,
+        },
+      ];
 
   return (
     <div>
@@ -260,26 +260,29 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {news.map((article) => (
-              <Link
-                key={article.id}
-                href={`/tin-tuc/${article.slug}`}
-                className="group flex flex-col rounded-lg border border-gray-100 bg-gray-50 p-4 transition hover:border-[#b30000]/40 hover:bg-white hover:shadow-sm"
-              >
-                <span className="text-[11px] font-semibold uppercase text-[#b30000]">
-                  {article.category}
-                </span>
-                <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-gray-900 group-hover:text-[#b30000]">
-                  {article.title}
-                </h3>
-                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-gray-600">
-                  {article.excerpt}
-                </p>
-                <span className="mt-auto pt-3 text-xs font-semibold text-[#b30000]">
-                  {t.readMore}
-                </span>
-              </Link>
-            ))}
+            {news.map((raw) => {
+              const article = translateNewsArticle(raw, lang);
+              return (
+                <Link
+                  key={article.id}
+                  href={`/tin-tuc/${article.slug}`}
+                  className="group flex flex-col rounded-lg border border-gray-100 bg-gray-50 p-4 transition hover:border-[#b30000]/40 hover:bg-white hover:shadow-sm"
+                >
+                  <span className="text-[11px] font-semibold uppercase text-[#b30000]">
+                    {article.category}
+                  </span>
+                  <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-gray-900 group-hover:text-[#b30000]">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-gray-600">
+                    {article.excerpt}
+                  </p>
+                  <span className="mt-auto pt-3 text-xs font-semibold text-[#b30000]">
+                    {t.readMore}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -293,38 +296,41 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {config.showrooms.map((s) => (
-              <div
-                key={s.id}
-                className="rounded-lg border border-gray-200 bg-[#fafafa] p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-[#b30000]">{s.name}</h3>
-                  <span className="rounded bg-[#fff0f0] px-2 py-0.5 text-xs font-semibold text-[#b30000]">
-                    {s.city}
-                  </span>
+            {config.showrooms.map((raw) => {
+              const s = translateShowroom(raw, lang);
+              return (
+                <div
+                  key={s.id}
+                  className="rounded-lg border border-gray-200 bg-[#fafafa] p-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-[#b30000]">{s.name}</h3>
+                    <span className="rounded bg-[#fff0f0] px-2 py-0.5 text-xs font-semibold text-[#b30000]">
+                      {s.city}
+                    </span>
+                  </div>
+                  <div className="mt-3 space-y-2 text-sm text-gray-700">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b30000]" />
+                      <span>{s.address}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Phone className="h-4 w-4 shrink-0 text-[#b30000]" />
+                      <a
+                        href={`tel:${s.phone.replace(/\s+/g, "")}`}
+                        className="font-semibold text-gray-900 hover:text-[#b30000]"
+                      >
+                        {s.phone}
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                      <Clock className="h-4 w-4 shrink-0 text-gray-400" />
+                      <span>{s.hours}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-3 space-y-2 text-sm text-gray-700">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b30000]" />
-                    <span>{s.address}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 shrink-0 text-[#b30000]" />
-                    <a
-                      href={`tel:${s.phone.replace(/\s+/g, "")}`}
-                      className="font-semibold text-gray-900 hover:text-[#b30000]"
-                    >
-                      {s.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <Clock className="h-4 w-4 shrink-0 text-gray-400" />
-                    <span>{s.hours}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>

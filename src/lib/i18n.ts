@@ -1,3 +1,5 @@
+import type { NewsArticle, Showroom, SiteConfig } from "@/types";
+
 export type Lang = "vi" | "en";
 
 export const CATEGORY_LABELS_I18N: Record<Lang, Record<string, string>> = {
@@ -12,14 +14,51 @@ export const CATEGORY_LABELS_I18N: Record<Lang, Record<string, string>> = {
   },
   en: {
     "tat-ca": "All Products",
-    "vang-y": "Italian Wines",
-    "vang-phap": "French Wines",
-    "vang-chile": "Chilean Wines",
+    "vang-y": "Italian Wine",
+    "vang-phap": "French Wine",
+    "vang-chile": "Chilean Wine",
     "champagne-vang-no": "Champagne & Sparkling",
     "ruou-manh": "Spirits & Whisky",
-    "qua-tang": "Gift Boxes & Corporate Gifts",
+    "qua-tang": "Corporate Gifts",
   },
 };
+
+export function getCompanyName(config: SiteConfig, lang: Lang): string {
+  if (lang === "vi") return config.companyName;
+  return "NOBLE WINE CO., LTD";
+}
+
+export function translateShowroom(s: Showroom, lang: Lang): Showroom {
+  if (lang === "vi") return s;
+  if (s.id === "hn") {
+    return {
+      ...s,
+      name: "Noble Wine Hanoi Showroom",
+      city: "Hanoi",
+      address: "No. 6 Dich Vong Hau St., Cau Giay Ward, Hanoi",
+      hours: "08:30 - 21:30 (Open daily)",
+    };
+  }
+  if (s.id === "hcm") {
+    return {
+      ...s,
+      name: "Noble Wine Ho Chi Minh City Showroom",
+      city: "Ho Chi Minh City",
+      address: "49 Nguyen Huu Canh St., Thanh My Tay Ward, Ho Chi Minh City",
+      hours: "08:30 - 21:30 (Open daily)",
+    };
+  }
+  return s;
+}
+
+export function translateProducer(producer: string, lang: Lang): string {
+  if (lang === "vi") return producer;
+  return producer
+    .replace("Công ty hợp danh Matsui Shuzo, Nhật Bản", "Matsui Shuzo Distillery, Japan")
+    .replace("Vùng Highland, Scotland", "Highland Region, Scotland")
+    .replace(", Pháp", ", France")
+    .replace(", Italia", ", Italy");
+}
 
 export function translateCountry(country: string, lang: Lang): string {
   if (lang === "vi") return country;
@@ -47,6 +86,59 @@ export function translateWineType(wineType: string, lang: Lang): string {
     "Single Malt Whisky": "Single Malt Whisky",
   };
   return map[wineType] || wineType;
+}
+
+export function translateNewsArticle(a: NewsArticle, lang: Lang): NewsArticle {
+  if (lang === "vi") return a;
+  const enMap: Record<
+    string,
+    Pick<NewsArticle, "title" | "category" | "excerpt" | "content">
+  > = {
+    "news-1": {
+      category: "Wine Knowledge",
+      title: "How to Choose Authentic Italian Primitivo Wines by Budget",
+      excerpt:
+        "Primitivo di Manduria and Puglia remain top best-sellers thanks to their rich, full-bodied flavor and smooth finish.",
+      content: [
+        "Grown in Puglia (Southern Italy), the Primitivo grape is renowned for high natural sugar levels, producing deep ruby red wines with 14.5% to 18% ABV and a velvety finish.",
+        "For everyday gatherings under 500,000đ, IGP labels like Torre Serra Primitivo offer great balance and approachable fruitiness.",
+        "In the premium tier above 1,200,000đ (such as Roi Viola, Argivo Riserva, or Colosseum Primitivo 18%), extended oak aging delivers complex notes ideal for VIP hosting and gifting.",
+      ],
+    },
+    "news-2": {
+      category: "Wine Culture",
+      title: "Saint-Émilion Grand Cru vs. Grand Cru Classé Explained",
+      excerpt:
+        "Understand Bordeaux's prestigious Right Bank classification to pick the right French bottle for special occasions.",
+      content: [
+        "Saint-Émilion is one of Bordeaux's oldest appellations, dominated by Merlot and Cabernet Franc.",
+        "Saint-Émilion Grand Cru enforces strict yield and aging standards, whereas Saint-Émilion Grand Cru Classé (like Chateau Cap de Mourlin and Chateau Grand Corbin) is a higher distinction periodically reviewed for top estates.",
+      ],
+    },
+    "news-3": {
+      category: "Cellar Guide",
+      title: "Ideal Serving Temperatures & Decanting Times for Every Wine",
+      excerpt:
+        "Serving wine at the right temperature unlocks its full bouquet, structure, and balance.",
+      content: [
+        "Champagne and Prosecco should be well chilled at 6°C – 8°C to preserve crispness and fine bubbles.",
+        "White wines (Chardonnay, Malvasia) and sweet Moscato D'Asti shine at 8°C – 12°C.",
+        "Full-bodied reds (Primitivo, Amarone, Saint-Émilion Grand Cru) are best served at 16°C – 18°C after 20–45 minutes in a decanter.",
+      ],
+    },
+    "news-4": {
+      category: "Whisky World",
+      title: "Matsui & The Kurayoshi: Japanese Whisky Craftsmanship by Mount Daisen",
+      excerpt:
+        "Discover why Matsui Shuzo whiskies are prized by collectors for their pure spring water and Sakura cask finishes.",
+      content: [
+        "Located in Tottori at the foot of Mount Daisen, Matsui Shuzo Distillery uses exceptionally soft, pure natural mountain spring water.",
+        "Alongside 12-Year and 18-Year Pure Malts, Matsui is celebrated for its Sakura (cherry blossom) cask and wine cask finishes.",
+      ],
+    },
+  };
+  const tr = enMap[a.id];
+  return tr ? { ...a, ...tr } : a;
 }
 
 export const DICT = {
@@ -114,7 +206,6 @@ export const DICT = {
     showroomSectionTitle: "Hệ Thống Showroom",
     showroomSectionSub:
       "Quý khách mua hàng hoặc thử nếm trực tiếp có thể ghé chi nhánh gần nhất",
-    // Catalog
     filterTitle: "Bộ lọc tìm kiếm",
     filterMobileBtn: "Bộ lọc sản phẩm",
     resetFilter: "Đặt lại",
@@ -148,7 +239,6 @@ export const DICT = {
     sortAbv: "Nồng độ: Cao đến Thấp",
     noProductsFound: "Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.",
     clearFilterBtn: "Xóa bộ lọc để xem tất cả",
-    // Product Detail
     producer: "Hãng sản xuất",
     grape: "Giống nho",
     abv: "Nồng độ cồn",
@@ -181,7 +271,6 @@ export const DICT = {
     contactBtnText: "Liên hệ",
     caseNote: "Chiết khấu tốt cho nhà hàng, tiệc, doanh nghiệp",
     relatedHeading: "Sản phẩm cùng danh mục",
-    // Footer
     footerCatHeading: "Danh Mục Rượu",
     footerPolicyHeading: "Chính Sách & Quy Định",
     footerSupportHeading: "Tư Vấn & Kết Nối",
@@ -203,8 +292,8 @@ export const DICT = {
     callHotline: "Call Hotline",
     showroom: "Showrooms",
     home: "Home",
-    gifts: "Corporate Gifts",
-    news: "Wine Journal",
+    gifts: "Gifts",
+    news: "Journal",
     stores: "Showrooms",
     ageGateTitle: "Age Verification",
     ageGateBody1:
@@ -249,10 +338,9 @@ export const DICT = {
     waitImage: "Image Coming Soon",
     newsSectionTitle: "Wine Knowledge & Journal",
     readMore: "Read more →",
-    showroomSectionTitle: "Our Showrooms",
+    showroomSectionTitle: "Showrooms",
     showroomSectionSub:
       "Visit our nearest showroom for private tasting and personalized selection",
-    // Catalog
     filterTitle: "Filter Selection",
     filterMobileBtn: "Filters",
     resetFilter: "Reset",
@@ -286,7 +374,6 @@ export const DICT = {
     sortAbv: "ABV: High to Low",
     noProductsFound: "No products match your current filter criteria.",
     clearFilterBtn: "Clear all filters",
-    // Product Detail
     producer: "Producer",
     grape: "Grape Variety",
     abv: "Alcohol (ABV)",
@@ -319,7 +406,6 @@ export const DICT = {
     contactBtnText: "Contact",
     caseNote: "Special discounts for restaurants, events & corporate orders",
     relatedHeading: "Related Products",
-    // Footer
     footerCatHeading: "Wine & Spirit Categories",
     footerPolicyHeading: "Policies & Guidelines",
     footerSupportHeading: "Concierge & Support",

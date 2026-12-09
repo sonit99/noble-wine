@@ -19,6 +19,8 @@ import {
   CATEGORY_LABELS_I18N,
   DICT,
   translateCountry,
+  translateProducer,
+  translateShowroom,
   translateWineType,
 } from "@/lib/i18n";
 import ProductBottlePlaceholder from "@/components/ProductBottlePlaceholder";
@@ -49,7 +51,7 @@ export default async function ProductDetailPage({
 
   const specs = [
     { label: t.originLabel, value: translateCountry(product.country, lang) },
-    { label: t.producer, value: product.producer },
+    { label: t.producer, value: translateProducer(product.producer, lang) },
     { label: t.typeLabel, value: translateWineType(product.wineType, lang) },
     ...(product.grape ? [{ label: t.grape, value: product.grape }] : []),
     { label: t.abv, value: `${product.abv}%` },
@@ -277,15 +279,18 @@ export default async function ProductDetailPage({
               {t.showroomSectionTitle} {config.brandName}
             </h3>
             <div className="space-y-4 text-xs">
-              {config.showrooms.map((s) => (
-                <div key={s.id} className="rounded-lg bg-gray-50 p-3">
-                  <div className="font-bold text-[#b30000]">{s.name}</div>
-                  <div className="mt-1 text-gray-700">{s.address}</div>
-                  <div className="mt-1 font-semibold text-gray-900">
-                    Hotline: {s.phone}
+              {config.showrooms.map((raw) => {
+                const s = translateShowroom(raw, lang);
+                return (
+                  <div key={s.id} className="rounded-lg bg-gray-50 p-3">
+                    <div className="font-bold text-[#b30000]">{s.name}</div>
+                    <div className="mt-1 text-gray-700">{s.address}</div>
+                    <div className="mt-1 font-semibold text-gray-900">
+                      Hotline: {s.phone}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

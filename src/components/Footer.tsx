@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, MessageCircle, Wine } from "lucide-react";
 import type { SiteConfig } from "@/types";
-import { CATEGORY_LABELS_I18N, DICT, type Lang } from "@/lib/i18n";
+import { CATEGORY_LABELS_I18N, DICT, getCompanyName, translateShowroom, type Lang } from "@/lib/i18n";
 
 export default function Footer({
   config,
@@ -37,18 +37,21 @@ export default function Footer({
                 </span>
               </div>
             )}
-            <p className="text-sm font-semibold text-white">{config.companyName}</p>
+            <p className="text-sm font-semibold text-white">{getCompanyName(config, lang)}</p>
             <p className="mt-1 text-xs text-amber-300">{t.taxNote}</p>
             <div className="mt-4 space-y-2.5 text-xs">
-              {config.showrooms.map((s) => (
-                <div key={s.id} className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e53935]" />
-                  <div>
-                    <span className="font-semibold text-white">{s.city}: </span>
-                    <span>{s.address}</span>
+              {config.showrooms.map((raw) => {
+                const s = translateShowroom(raw, lang);
+                return (
+                  <div key={s.id} className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e53935]" />
+                    <div>
+                      <span className="font-semibold text-white">{s.city}: </span>
+                      <span>{s.address}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-[#e53935]" />
                 <span>
@@ -176,7 +179,7 @@ export default function Footer({
         </div>
 
         <div className="border-t border-gray-800 bg-black/40 py-4 text-center text-xs text-gray-500">
-          © {new Date().getFullYear()} {config.companyName}. Website: {config.domain}
+          © {new Date().getFullYear()} {getCompanyName(config, lang)}. Website: {config.domain}
         </div>
       </footer>
 

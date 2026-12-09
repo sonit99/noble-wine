@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Calendar } from "lucide-react";
 import { getNews, getNewsBySlug } from "@/lib/data";
+import { getServerLang } from "@/lib/lang-server";
+import { DICT, translateNewsArticle } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -11,20 +13,25 @@ export default async function NewsDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
-  if (!article) notFound();
+  const raw = getNewsBySlug(slug);
+  if (!raw) notFound();
 
-  const others = getNews().filter((n) => n.id !== article.id);
+  const lang = await getServerLang();
+  const t = DICT[lang];
+  const article = translateNewsArticle(raw, lang);
+  const others = getNews()
+    .filter((n) => n.id !== article.id)
+    .map((n) => translateNewsArticle(n, lang));
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <nav className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
         <Link href="/" className="hover:text-[#b30000]">
-          Trang chủ
+          {t.home}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/tin-tuc" className="hover:text-[#b30000]">
-          Tin tức
+          {t.news}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="font-semibold text-gray-900 line-clamp-1">
@@ -60,7 +67,7 @@ export default async function NewsDetailPage({
       {others.length > 0 && (
         <div className="mt-8">
           <h2 className="mb-3 text-base font-bold uppercase text-gray-900">
-            Bài viết khác
+            {lang === "en" ? "More Articles" : "Bài viết khác"}
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {others.map((o) => (
