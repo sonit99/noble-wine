@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { ChevronRight, MapPin, Phone, Clock, MessageCircle, Facebook } from "lucide-react";
 import { getSiteConfig } from "@/lib/data";
 import { getServerLang } from "@/lib/lang-server";
 import { DICT, getCompanyName, translateShowroom } from "@/lib/i18n";
@@ -92,6 +92,17 @@ export default async function ContactPage() {
                 <Phone className="h-4 w-4" />
                 <span>Hotline: {config.hotline1}</span>
               </a>
+              {config.fanpageUrl && config.fanpageUrl !== "#" && (
+                <a
+                  href={config.fanpageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg bg-[#1877f2] px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+                >
+                  <Facebook className="h-4 w-4" />
+                  <span>Facebook Fanpage</span>
+                </a>
+              )}
             </div>
           </div>
 
