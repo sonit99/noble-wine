@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { getProducts, getSiteConfig } from "@/lib/data";
+import { getServerLang } from "@/lib/lang-server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AgeGateModal from "@/components/AgeGateModal";
@@ -22,21 +23,22 @@ export function generateMetadata(): Metadata {
 
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const config = getSiteConfig();
   const products = getProducts();
+  const lang = await getServerLang();
 
   return (
-    <html lang="vi" className={beVietnam.variable}>
+    <html lang={lang} className={beVietnam.variable}>
       <body className="min-h-screen flex flex-col font-sans">
-        <AgeGateModal brandName={config.brandName} />
-        <Header config={config} products={products} />
+        <AgeGateModal brandName={config.brandName} lang={lang} />
+        <Header config={config} products={products} lang={lang} />
         <main className="flex-1">{children}</main>
-        <Footer config={config} />
+        <Footer config={config} lang={lang} />
       </body>
     </html>
   );

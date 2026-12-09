@@ -3,11 +3,13 @@
 import { useState, useMemo } from "react";
 import { SlidersHorizontal, RotateCcw, Search } from "lucide-react";
 import type { Product } from "@/types";
+import { DICT, translateCountry, type Lang } from "@/lib/i18n";
 import ProductCard from "./ProductCard";
 
 interface Props {
   products: Product[];
   categorySlug: string;
+  lang: Lang;
   initialQuery?: string;
   initialCountry?: string;
   initialType?: string;
@@ -20,6 +22,7 @@ interface Props {
 export default function CatalogClient({
   products,
   categorySlug,
+  lang,
   initialQuery = "",
   initialCountry = "",
   initialType = "",
@@ -28,6 +31,7 @@ export default function CatalogClient({
   initialMinVol,
   initialMinAbv,
 }: Props) {
+  const t = DICT[lang];
   const [search, setSearch] = useState(initialQuery);
   const [country, setCountry] = useState(initialCountry);
   const [wineType, setWineType] = useState(initialType);
@@ -63,7 +67,6 @@ export default function CatalogClient({
       }
 
       if (categorySlug === "qua-tang" && p.price < 650000) {
-        // Highlight gift-worthy bottles >= 650k in gift section
         return false;
       }
 
@@ -140,21 +143,19 @@ export default function CatalogClient({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Mobile Filter Toggle */}
       <div className="flex items-center justify-between lg:hidden">
         <button
           onClick={() => setShowMobileFilter(!showMobileFilter)}
           className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-800"
         >
           <SlidersHorizontal className="h-4 w-4 text-[#b30000]" />
-          <span>Bộ lọc sản phẩm</span>
+          <span>{t.filterMobileBtn}</span>
         </button>
         <span className="text-xs font-medium text-gray-600">
-          {filtered.length} sản phẩm
+          {filtered.length} {t.productsUnit}
         </span>
       </div>
 
-      {/* Filter Sidebar */}
       <aside
         className={`lg:col-span-3 ${
           showMobileFilter ? "block" : "hidden lg:block"
@@ -164,85 +165,81 @@ export default function CatalogClient({
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <h2 className="flex items-center gap-2 text-sm font-bold uppercase text-gray-900">
               <SlidersHorizontal className="h-4 w-4 text-[#b30000]" />
-              <span>Bộ lọc tìm kiếm</span>
+              <span>{t.filterTitle}</span>
             </h2>
             <button
               onClick={resetFilters}
               className="flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#b30000]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Đặt lại</span>
+              <span>{t.resetFilter}</span>
             </button>
           </div>
 
-          {/* Search */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Từ khóa (tên, giống nho, hãng)
+              {t.keywordLabel}
             </label>
             <div className="relative">
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="VD: Primitivo, Grand Cru..."
+                placeholder={t.keywordPlaceholder}
                 className="w-full rounded-lg border border-gray-300 py-1.5 pl-8 pr-3 text-xs focus:border-[#b30000] focus:outline-none"
               />
               <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-gray-400" />
             </div>
           </div>
 
-          {/* Country */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Xuất xứ
+              {t.originLabel}
             </label>
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
             >
-              <option value="">Tất cả quốc gia</option>
+              <option value="">{t.allCountries}</option>
               {countries.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {translateCountry(c, lang)}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Wine Type */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Loại rượu
+              {t.typeLabel}
             </label>
             <select
               value={wineType}
               onChange={(e) => setWineType(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
             >
-              <option value="">Tất cả loại rượu</option>
-              <option value="vang-do">Vang đỏ</option>
-              <option value="vang-trang">Vang trắng</option>
-              <option value="vang-ngot">Vang ngọt</option>
-              <option value="organic">Vang Organic</option>
-              <option value="vang-no">Champagne / Vang nổ</option>
-              <option value="whisky">Whisky / Rượu mạnh</option>
+              <option value="">{t.allTypes}</option>
+              <option value="vang-do">{lang === "en" ? "Red Wine" : "Vang đỏ"}</option>
+              <option value="vang-trang">{lang === "en" ? "White Wine" : "Vang trắng"}</option>
+              <option value="vang-ngot">{lang === "en" ? "Sweet Wine" : "Vang ngọt"}</option>
+              <option value="organic">{lang === "en" ? "Organic Wine" : "Vang Organic"}</option>
+              <option value="vang-no">Champagne / Sparkling</option>
+              <option value="whisky">Whisky / Spirits</option>
             </select>
           </div>
 
-          {/* Price Range */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Mức giá
+              {t.priceLabel}
             </label>
             <div className="space-y-1.5 text-xs">
               {[
-                { val: "", label: "Tất cả mức giá" },
-                { val: "under-500", label: "Dưới 500.000đ" },
-                { val: "500-1000", label: "500.000đ – 1.000.000đ" },
-                { val: "1000-2000", label: "1.000.000đ – 2.000.000đ" },
-                { val: "over-2000", label: "Trên 2.000.000đ" },
+                { val: "", label: t.allPrices },
+                { val: "under-500", label: t.under500 },
+                { val: "500-1000", label: t.p500to1m },
+                { val: "1000-2000", label: t.p1mto2m },
+                { val: "over-2000", label: t.over2m },
               ].map((opt) => (
                 <label
                   key={opt.val}
@@ -261,59 +258,57 @@ export default function CatalogClient({
             </div>
           </div>
 
-          {/* Volume */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Dung tích
+              {t.volumeLabel}
             </label>
             <select
               value={volumeFilter}
               onChange={(e) => setVolumeFilter(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
             >
-              <option value="">Tất cả dung tích</option>
-              <option value="750">750 ml (Tiêu chuẩn)</option>
-              <option value="700">700 ml (Whisky)</option>
-              <option value="1500">Chai lớn (1500ml – 3000ml)</option>
+              <option value="">{t.allVolumes}</option>
+              <option value="750">{t.vol750}</option>
+              <option value="700">{t.vol700}</option>
+              <option value="1500">{t.volLarge}</option>
             </select>
           </div>
 
-          {/* Min ABV */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-gray-700">
-              Nồng độ cồn tối thiểu
+              {t.abvLabel}
             </label>
             <select
               value={minAbv}
               onChange={(e) => setMinAbv(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
             >
-              <option value="">Tất cả nồng độ</option>
-              <option value="14">Từ 14% trở lên</option>
-              <option value="15">Từ 15% trở lên (Đậm đà)</option>
-              <option value="40">Từ 40% trở lên (Rượu mạnh)</option>
+              <option value="">{t.allAbv}</option>
+              <option value="14">{t.abv14}</option>
+              <option value="15">{t.abv15}</option>
+              <option value="40">{t.abv40}</option>
             </select>
           </div>
         </div>
       </aside>
 
-      {/* Main Product Grid */}
       <div className="lg:col-span-9">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-2.5">
           <div className="text-xs text-gray-600">
-            Hiển thị <strong className="text-gray-900">{filtered.length}</strong> sản phẩm
+            {t.showing} <strong className="text-gray-900">{filtered.length}</strong>{" "}
+            {t.productsUnit}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500">Sắp xếp:</span>
+            <span className="text-xs text-gray-500">{t.sortLabel}</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="rounded border border-gray-300 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-800 focus:border-[#b30000] focus:outline-none"
             >
-              <option value="default">Mặc định</option>
-              <option value="price-asc">Giá: Thấp đến Cao</option>
-              <option value="price-desc">Giá: Cao đến Thấp</option>
-              <option value="abv-desc">Nồng độ: Cao đến Thấp</option>
+              <option value="default">{t.sortDefault}</option>
+              <option value="price-asc">{t.sortAsc}</option>
+              <option value="price-desc">{t.sortDesc}</option>
+              <option value="abv-desc">{t.sortAbv}</option>
             </select>
           </div>
         </div>
@@ -321,19 +316,19 @@ export default function CatalogClient({
         {filtered.length === 0 ? (
           <div className="rounded-xl border border-dashed border-gray-300 bg-white p-12 text-center">
             <p className="text-sm font-semibold text-gray-700">
-              Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.
+              {t.noProductsFound}
             </p>
             <button
               onClick={resetFilters}
               className="mt-3 rounded-lg bg-[#b30000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#880000]"
             >
-              Xóa bộ lọc để xem tất cả
+              {t.clearFilterBtn}
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
             {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} lang={lang} />
             ))}
           </div>
         )}

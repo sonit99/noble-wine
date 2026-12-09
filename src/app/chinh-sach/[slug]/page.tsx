@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { getSiteConfig } from "@/lib/data";
+import { getServerLang } from "@/lib/lang-server";
+import { DICT } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-const POLICIES: Record<string, { title: string; paragraphs: string[] }> = {
+const POLICIES_VI: Record<string, { title: string; paragraphs: string[] }> = {
   "gioi-thieu": {
     title: "Giới thiệu Công ty TNHH Noble Wine",
     paragraphs: [
@@ -51,6 +53,52 @@ const POLICIES: Record<string, { title: string; paragraphs: string[] }> = {
   },
 };
 
+const POLICIES_EN: Record<string, { title: string; paragraphs: string[] }> = {
+  "gioi-thieu": {
+    title: "About Noble Wine Co., Ltd",
+    paragraphs: [
+      "Noble Wine is an importer and distributor of authentic fine wines from Italy, France, Chile alongside Champagne and Japanese/Scottish Whisky.",
+      "With showrooms in Hanoi and Ho Chi Minh City, we guarantee genuine provenance, temperature-controlled cellar storage, and competitive pricing for both retail and corporate clients.",
+    ],
+  },
+  "huong-dan-dat-hang": {
+    title: "Ordering & Payment Guide",
+    paragraphs: [
+      "The Noble Wine website serves as an online catalog with reference pricing (excluding VAT).",
+      "To place an order quickly, please contact us via Hotline / Zalo or submit your phone number on any product page so our specialist can confirm stock, case discounts, and delivery timing.",
+      "Accepted payment methods: Cash on Delivery (COD), bank transfer, or card payment at our showrooms.",
+    ],
+  },
+  "van-chuyen": {
+    title: "Shipping & Delivery Policy",
+    paragraphs: [
+      "Hanoi & Ho Chi Minh City inner districts: Express delivery within 1 – 2 business hours.",
+      "Other provinces: Shock-proof protective packaging with nationwide courier delivery in 2 – 4 business days.",
+    ],
+  },
+  "doi-tra": {
+    title: "Return & Warranty Policy",
+    paragraphs: [
+      "Free replacement within 7 days for manufacturer defects, transit damage, or incorrect items delivered.",
+      "Returned bottles must remain unopened with intact seals and original invoice.",
+    ],
+  },
+  "bao-mat": {
+    title: "Privacy Policy",
+    paragraphs: [
+      "Customer contact details (name, phone, address) are used strictly for order consultation and delivery at Noble Wine.",
+      "We never sell or share customer information with third parties.",
+    ],
+  },
+  "dieu-kien-giao-dich": {
+    title: "Terms & Age Policy (18+)",
+    paragraphs: [
+      "In accordance with Vietnamese law, Noble Wine only serves and transacts with customers aged 18 and above.",
+      "Alcoholic beverages are not for persons under 18 or pregnant women. Drink responsibly.",
+    ],
+  },
+};
+
 export default async function PolicyPage({
   params,
 }: {
@@ -58,10 +106,15 @@ export default async function PolicyPage({
 }) {
   const { slug } = await params;
   const config = getSiteConfig();
-  const policy = POLICIES[slug] || {
-    title: "Thông tin chính sách Noble Wine",
+  const lang = await getServerLang();
+  const t = DICT[lang];
+  const map = lang === "en" ? POLICIES_EN : POLICIES_VI;
+  const policy = map[slug] || {
+    title: lang === "en" ? "Noble Wine Policy" : "Thông tin chính sách Noble Wine",
     paragraphs: [
-      `Vui lòng liên hệ Hotline ${config.hotline1} hoặc ${config.hotline2} để được hỗ trợ chi tiết.`,
+      lang === "en"
+        ? `Please call ${config.hotline1} or ${config.hotline2} for assistance.`
+        : `Vui lòng liên hệ Hotline ${config.hotline1} hoặc ${config.hotline2} để được hỗ trợ chi tiết.`,
     ],
   };
 
@@ -69,7 +122,7 @@ export default async function PolicyPage({
     <div className="mx-auto max-w-4xl px-4 py-6">
       <nav className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
         <Link href="/" className="hover:text-[#b30000]">
-          Trang chủ
+          {t.home}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="font-semibold text-gray-900">{policy.title}</span>

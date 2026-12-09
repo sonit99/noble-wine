@@ -1,16 +1,21 @@
 import Link from "next/link";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { DICT, translateCountry, translateWineType, type Lang } from "@/lib/i18n";
 import ProductBottlePlaceholder from "./ProductBottlePlaceholder";
 
 interface Props {
   product: Product;
+  lang?: Lang;
 }
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, lang = "vi" }: Props) {
+  const t = DICT[lang];
+  const countryLabel = translateCountry(product.country, lang);
+  const wineTypeLabel = translateWineType(product.wineType, lang);
+
   return (
     <div className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-[#b30000]/40 hover:shadow-md">
-      {/* Image area */}
       <Link
         href={`/san-pham/${product.slug}`}
         className="relative aspect-[3/4] w-full overflow-hidden bg-[#fafafa]"
@@ -26,34 +31,32 @@ export default function ProductCard({ product }: Props) {
             category={product.category}
             volume={product.volume}
             abv={product.abv}
-            country={product.country}
+            country={countryLabel}
           />
         )}
 
-        {/* Top badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           <span className="rounded bg-gray-900/80 px-2 py-0.5 text-[10px] font-semibold text-white">
-            {product.country}
+            {countryLabel}
           </span>
           {product.volume >= 1500 && (
             <span className="rounded bg-[#c59b27] px-2 py-0.5 text-[10px] font-bold text-white">
-              Chai lớn {product.volume}ml
+              {t.largeBottle} {product.volume}ml
             </span>
           )}
         </div>
 
         {product.stockStatus === "low_stock" && (
           <span className="absolute top-2 right-2 rounded bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white shadow">
-            Còn ít
+            {t.lowStock}
           </span>
         )}
       </Link>
 
-      {/* Content */}
       <div className="flex flex-1 flex-col p-3">
         <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500">
           <span className="rounded bg-gray-100 px-1.5 py-0.5 font-medium text-gray-700">
-            {product.wineType}
+            {wineTypeLabel}
           </span>
           <span>• {product.abv}%</span>
           <span>• {product.volume}ml</span>
@@ -84,7 +87,7 @@ export default function ProductCard({ product }: Props) {
             href={`/san-pham/${product.slug}`}
             className="mt-2.5 block w-full rounded border border-[#b30000] bg-white py-1.5 text-center text-xs font-semibold text-[#b30000] transition hover:bg-[#b30000] hover:text-white"
           >
-            Xem chi tiết &amp; Tư vấn
+            {t.viewDetailBtn}
           </Link>
         </div>
       </div>

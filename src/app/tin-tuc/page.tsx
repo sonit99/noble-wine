@@ -1,28 +1,34 @@
 import Link from "next/link";
 import { ChevronRight, Calendar } from "lucide-react";
 import { getNews } from "@/lib/data";
+import { getServerLang } from "@/lib/lang-server";
+import { DICT } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-export default function NewsListPage() {
+export default async function NewsListPage() {
   const articles = getNews();
+  const lang = await getServerLang();
+  const t = DICT[lang];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
       <nav className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
         <Link href="/" className="hover:text-[#b30000]">
-          Trang chủ
+          {t.home}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-gray-900">Tin tức &amp; Kiến thức</span>
+        <span className="font-semibold text-gray-900">{t.news}</span>
       </nav>
 
       <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
         <h1 className="text-xl font-extrabold uppercase text-[#b30000] md:text-2xl">
-          Kiến Thức Rượu Vang &amp; Tin Tức Noble Wine
+          {t.newsSectionTitle}
         </h1>
         <p className="mt-1 text-sm text-gray-600">
-          Chia sẻ kinh nghiệm chọn vang, bảo quản, kết hợp món ăn và khám phá các dòng Whisky danh tiếng.
+          {lang === "en"
+            ? "Wine selection guides, cellar storage tips, food pairing & Whisky stories."
+            : "Chia sẻ kinh nghiệm chọn vang, bảo quản, kết hợp món ăn và khám phá các dòng Whisky danh tiếng."}
         </p>
       </div>
 
@@ -47,7 +53,7 @@ export default function NewsListPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">{a.excerpt}</p>
             <span className="mt-4 text-xs font-bold text-[#b30000]">
-              Đọc chi tiết →
+              {t.readMore}
             </span>
           </Link>
         ))}

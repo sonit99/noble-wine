@@ -12,21 +12,33 @@ import {
   X,
   Wine,
   Settings,
+  Globe,
 } from "lucide-react";
 import type { Product, SiteConfig } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { DICT, CATEGORY_LABELS_I18N, type Lang } from "@/lib/i18n";
 
 interface Props {
   config: SiteConfig;
   products: Product[];
+  lang: Lang;
 }
 
-export default function Header({ config, products }: Props) {
+export default function Header({ config, products, lang }: Props) {
   const router = useRouter();
+  const t = DICT[lang];
+  const catLabels = CATEGORY_LABELS_I18N[lang];
+
   const [query, setQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+
+  const switchLang = (next: Lang) => {
+    if (next === lang) return;
+    document.cookie = `noble_lang=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    router.refresh();
+  };
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -60,58 +72,178 @@ export default function Header({ config, products }: Props) {
     router.push(`/danh-muc/tat-ca?q=${encodeURIComponent(query.trim())}`);
   };
 
-  const navItems = [
-    { label: "Trang chủ", href: "/" },
-    {
-      label: "Rượu Vang Ý",
-      href: "/danh-muc/vang-y",
-      children: [
-        { label: "Tất cả Vang Ý (24)", href: "/danh-muc/vang-y" },
-        { label: "Vang Đỏ Ý (Primitivo / Negroamaro)", href: "/danh-muc/vang-y?type=vang-do" },
-        { label: "Vang Trắng & Vang Ngọt Moscato", href: "/danh-muc/vang-y?type=vang-trang" },
-        { label: "Vang Ý Organic", href: "/danh-muc/vang-y?q=Organic" },
-        { label: "Chai lớn 1500ml - 3000ml", href: "/danh-muc/vang-y?minVol=1500" },
-      ],
-    },
-    {
-      label: "Rượu Vang Pháp",
-      href: "/danh-muc/vang-phap",
-      children: [
-        { label: "Tất cả Vang Pháp (6)", href: "/danh-muc/vang-phap" },
-        { label: "Saint-Émilion Grand Cru", href: "/danh-muc/vang-phap?q=Grand+Cru" },
-        { label: "Vang Pháp dưới 1 triệu", href: "/danh-muc/vang-phap?maxPrice=1000000" },
-      ],
-    },
-    {
-      label: "Rượu Vang Chile",
-      href: "/danh-muc/vang-chile",
-      children: [
-        { label: "Tất cả Vang Chile (5)", href: "/danh-muc/vang-chile" },
-        { label: "Cabernet Sauvignon Reserva / Gran Reserva", href: "/danh-muc/vang-chile" },
-      ],
-    },
-    {
-      label: "Champagne & Vang Nổ",
-      href: "/danh-muc/champagne-vang-no",
-      children: [
-        { label: "Tất cả Champagne & Vang Nổ (6)", href: "/danh-muc/champagne-vang-no" },
-        { label: "Victoire Champagne Pháp", href: "/danh-muc/champagne-vang-no?country=Ph%C3%A1p" },
-        { label: "Collalto Prosecco Ý", href: "/danh-muc/champagne-vang-no?country=%C3%9D" },
-      ],
-    },
-    {
-      label: "Rượu Mạnh / Whisky",
-      href: "/danh-muc/ruou-manh",
-      children: [
-        { label: "Tất cả Rượu Mạnh (7)", href: "/danh-muc/ruou-manh" },
-        { label: "Whisky Nhật Bản (Matsui / Kurayoshi)", href: "/danh-muc/ruou-manh?country=Nh%E1%BA%ADt+B%E1%BA%A3n" },
-        { label: "Single Malt Scotland (Glen Turner)", href: "/danh-muc/ruou-manh?country=Scotland" },
-      ],
-    },
-    { label: "Quà Tặng", href: "/danh-muc/qua-tang" },
-    { label: "Tin Tức", href: "/tin-tuc" },
-    { label: "Hệ Thống Cửa Hàng", href: "/lien-he" },
-  ];
+  const navItems =
+    lang === "en"
+      ? [
+          { label: t.home, href: "/" },
+          {
+            label: catLabels["vang-y"],
+            href: "/danh-muc/vang-y",
+            children: [
+              { label: "All Italian Wines (24)", href: "/danh-muc/vang-y" },
+              {
+                label: "Italian Red (Primitivo / Negroamaro)",
+                href: "/danh-muc/vang-y?type=vang-do",
+              },
+              {
+                label: "White & Sweet Moscato",
+                href: "/danh-muc/vang-y?type=vang-trang",
+              },
+              { label: "Organic Italian Wines", href: "/danh-muc/vang-y?q=Organic" },
+              {
+                label: "Large Format 1500ml - 3000ml",
+                href: "/danh-muc/vang-y?minVol=1500",
+              },
+            ],
+          },
+          {
+            label: catLabels["vang-phap"],
+            href: "/danh-muc/vang-phap",
+            children: [
+              { label: "All French Wines (6)", href: "/danh-muc/vang-phap" },
+              {
+                label: "Saint-Émilion Grand Cru",
+                href: "/danh-muc/vang-phap?q=Grand+Cru",
+              },
+              {
+                label: "French Wines Under 1M",
+                href: "/danh-muc/vang-phap?maxPrice=1000000",
+              },
+            ],
+          },
+          {
+            label: catLabels["vang-chile"],
+            href: "/danh-muc/vang-chile",
+            children: [
+              { label: "All Chilean Wines (5)", href: "/danh-muc/vang-chile" },
+              {
+                label: "Cabernet Sauvignon Reserva / Gran Reserva",
+                href: "/danh-muc/vang-chile",
+              },
+            ],
+          },
+          {
+            label: catLabels["champagne-vang-no"],
+            href: "/danh-muc/champagne-vang-no",
+            children: [
+              {
+                label: "All Champagne & Sparkling (6)",
+                href: "/danh-muc/champagne-vang-no",
+              },
+              {
+                label: "Victoire Champagne (France)",
+                href: "/danh-muc/champagne-vang-no?country=Ph%C3%A1p",
+              },
+              {
+                label: "Collalto Prosecco (Italy)",
+                href: "/danh-muc/champagne-vang-no?country=%C3%9D",
+              },
+            ],
+          },
+          {
+            label: catLabels["ruou-manh"],
+            href: "/danh-muc/ruou-manh",
+            children: [
+              { label: "All Spirits & Whisky (7)", href: "/danh-muc/ruou-manh" },
+              {
+                label: "Japanese Whisky (Matsui / Kurayoshi)",
+                href: "/danh-muc/ruou-manh?country=Nh%E1%BA%ADt+B%E1%BA%A3n",
+              },
+              {
+                label: "Scotch Single Malt (Glen Turner)",
+                href: "/danh-muc/ruou-manh?country=Scotland",
+              },
+            ],
+          },
+          { label: t.gifts, href: "/danh-muc/qua-tang" },
+          { label: t.news, href: "/tin-tuc" },
+          { label: t.stores, href: "/lien-he" },
+        ]
+      : [
+          { label: t.home, href: "/" },
+          {
+            label: catLabels["vang-y"],
+            href: "/danh-muc/vang-y",
+            children: [
+              { label: "Tất cả Vang Ý (24)", href: "/danh-muc/vang-y" },
+              {
+                label: "Vang Đỏ Ý (Primitivo / Negroamaro)",
+                href: "/danh-muc/vang-y?type=vang-do",
+              },
+              {
+                label: "Vang Trắng & Vang Ngọt Moscato",
+                href: "/danh-muc/vang-y?type=vang-trang",
+              },
+              { label: "Vang Ý Organic", href: "/danh-muc/vang-y?q=Organic" },
+              {
+                label: "Chai lớn 1500ml - 3000ml",
+                href: "/danh-muc/vang-y?minVol=1500",
+              },
+            ],
+          },
+          {
+            label: catLabels["vang-phap"],
+            href: "/danh-muc/vang-phap",
+            children: [
+              { label: "Tất cả Vang Pháp (6)", href: "/danh-muc/vang-phap" },
+              {
+                label: "Saint-Émilion Grand Cru",
+                href: "/danh-muc/vang-phap?q=Grand+Cru",
+              },
+              {
+                label: "Vang Pháp dưới 1 triệu",
+                href: "/danh-muc/vang-phap?maxPrice=1000000",
+              },
+            ],
+          },
+          {
+            label: catLabels["vang-chile"],
+            href: "/danh-muc/vang-chile",
+            children: [
+              { label: "Tất cả Vang Chile (5)", href: "/danh-muc/vang-chile" },
+              {
+                label: "Cabernet Sauvignon Reserva / Gran Reserva",
+                href: "/danh-muc/vang-chile",
+              },
+            ],
+          },
+          {
+            label: catLabels["champagne-vang-no"],
+            href: "/danh-muc/champagne-vang-no",
+            children: [
+              {
+                label: "Tất cả Champagne & Vang Nổ (6)",
+                href: "/danh-muc/champagne-vang-no",
+              },
+              {
+                label: "Victoire Champagne Pháp",
+                href: "/danh-muc/champagne-vang-no?country=Ph%C3%A1p",
+              },
+              {
+                label: "Collalto Prosecco Ý",
+                href: "/danh-muc/champagne-vang-no?country=%C3%9D",
+              },
+            ],
+          },
+          {
+            label: catLabels["ruou-manh"],
+            href: "/danh-muc/ruou-manh",
+            children: [
+              { label: "Tất cả Rượu Mạnh (7)", href: "/danh-muc/ruou-manh" },
+              {
+                label: "Whisky Nhật Bản (Matsui / Kurayoshi)",
+                href: "/danh-muc/ruou-manh?country=Nh%E1%BA%ADt+B%E1%BA%A3n",
+              },
+              {
+                label: "Single Malt Scotland (Glen Turner)",
+                href: "/danh-muc/ruou-manh?country=Scotland",
+              },
+            ],
+          },
+          { label: t.gifts, href: "/danh-muc/qua-tang" },
+          { label: t.news, href: "/tin-tuc" },
+          { label: t.stores, href: "/lien-he" },
+        ];
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
@@ -120,27 +252,54 @@ export default function Header({ config, products }: Props) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5">
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline font-medium text-amber-200">
-              {config.companyName} — {config.taxNote}
+              {config.companyName} — {t.taxNote}
             </span>
             <span className="sm:hidden font-medium text-amber-200">
-              {config.brandName} — Nhập Khẩu Chính Hãng
+              {config.brandName} — {t.taglineShort}
             </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Link
               href="/lien-he"
               className="hidden md:flex items-center gap-1 hover:text-white"
             >
               <MapPin className="h-3.5 w-3.5 text-amber-300" />
-              <span>Hà Nội &amp; TP. Hồ Chí Minh</span>
+              <span>{t.showroomLocations}</span>
             </Link>
+
+            {/* Language Switcher VI | EN */}
+            <div className="flex items-center overflow-hidden rounded border border-white/20 bg-black/25 text-[11px] font-bold">
+              <Globe className="ml-1.5 mr-1 h-3 w-3 text-amber-300" />
+              <button
+                type="button"
+                onClick={() => switchLang("vi")}
+                className={`px-2 py-0.5 transition ${
+                  lang === "vi"
+                    ? "bg-[#b30000] text-white"
+                    : "text-gray-300 hover:text-white"
+                }`}
+              >
+                VI
+              </button>
+              <button
+                type="button"
+                onClick={() => switchLang("en")}
+                className={`px-2 py-0.5 transition ${
+                  lang === "en"
+                    ? "bg-[#b30000] text-white"
+                    : "text-gray-300 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <Link
               href="/admin"
               className="flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 text-[11px] text-amber-200 hover:bg-white/20"
-              title="Quản lý sản phẩm & thay Logo/Ảnh"
             >
               <Settings className="h-3 w-3" />
-              <span>Quản trị</span>
+              <span>{t.admin}</span>
             </Link>
           </div>
         </div>
@@ -148,16 +307,14 @@ export default function Header({ config, products }: Props) {
 
       {/* Main Header */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="rounded-lg border border-gray-200 p-2 text-gray-700 lg:hidden"
-          aria-label="Mở menu"
+          aria-label="Menu"
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
 
-        {/* Logo / Placeholder */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           {config.logoUrl ? (
             <div className="flex items-center gap-2.5">
@@ -171,7 +328,7 @@ export default function Header({ config, products }: Props) {
                   {config.brandName}
                 </div>
                 <div className="text-[10px] font-medium text-gray-500">
-                  Rượu Vang Nhập Khẩu
+                  {t.taglineShort}
                 </div>
               </div>
             </div>
@@ -185,7 +342,7 @@ export default function Header({ config, products }: Props) {
                   {config.brandName}
                 </div>
                 <div className="text-[10px] font-medium text-gray-500">
-                  [Vị trí Logo — Chờ cập nhật]
+                  Logo Placeholder
                 </div>
               </div>
             </div>
@@ -203,7 +360,7 @@ export default function Header({ config, products }: Props) {
                 setShowDropdown(true);
               }}
               onFocus={() => setShowDropdown(true)}
-              placeholder="Tìm tên rượu, giống nho (Primitivo, Chardonnay), Whisky..."
+              placeholder={t.searchPlaceholder}
               className="w-full rounded-l-lg border border-gray-300 bg-gray-50 px-4 py-2 text-sm text-gray-900 focus:border-[#b30000] focus:bg-white focus:outline-none"
             />
             <button
@@ -211,11 +368,10 @@ export default function Header({ config, products }: Props) {
               className="flex items-center gap-1.5 rounded-r-lg bg-[#b30000] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#880000]"
             >
               <Search className="h-4 w-4" />
-              <span>Tìm</span>
+              <span>{t.searchBtn}</span>
             </button>
           </form>
 
-          {/* Autocomplete dropdown */}
           {showDropdown && suggestions.length > 0 && (
             <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl">
               {suggestions.map((item) => (
@@ -230,7 +386,8 @@ export default function Header({ config, products }: Props) {
                       {item.name}
                     </div>
                     <div className="text-xs text-gray-500">
-                      {item.categoryLabel} • {item.abv}% • {item.volume}ml
+                      {catLabels[item.category] || item.categoryLabel} • {item.abv}% •{" "}
+                      {item.volume}ml
                     </div>
                   </div>
                   <div className="shrink-0 pl-3 text-sm font-bold text-[#b30000]">
@@ -242,7 +399,7 @@ export default function Header({ config, products }: Props) {
                 onClick={handleSearchSubmit}
                 className="block w-full bg-gray-50 py-2 text-center text-xs font-semibold text-[#b30000] hover:bg-gray-100"
               >
-                Xem tất cả kết quả cho &ldquo;{query}&rdquo;
+                {t.viewAllSearch} &ldquo;{query}&rdquo;
               </button>
             </div>
           )}
@@ -257,7 +414,7 @@ export default function Header({ config, products }: Props) {
             <Phone className="h-5 w-5 text-[#b30000] group-hover:text-white" />
             <div className="leading-tight">
               <div className="text-[10px] font-medium text-gray-600 group-hover:text-amber-100">
-                Hotline / Tư vấn 24/7
+                {t.hotlineLabel}
               </div>
               <div className="text-sm font-bold text-[#b30000] group-hover:text-white">
                 {config.hotline1}
@@ -270,7 +427,7 @@ export default function Header({ config, products }: Props) {
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-1.5 rounded-lg bg-[#0068ff] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
           >
-            <span>Chat Zalo</span>
+            <span>{t.chatZalo}</span>
           </a>
         </div>
       </div>
@@ -282,7 +439,7 @@ export default function Header({ config, products }: Props) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm rượu vang, Whisky..."
+            placeholder={t.searchMobilePlaceholder}
             className="w-full rounded-l-lg border border-gray-300 bg-gray-50 px-3 py-1.5 text-sm focus:border-[#b30000] focus:outline-none"
           />
           <button
@@ -301,7 +458,7 @@ export default function Header({ config, products }: Props) {
             <div key={item.label} className="group relative">
               <Link
                 href={item.href}
-                className="flex items-center gap-1 px-3.5 py-3 text-[13px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]"
+                className="flex items-center gap-1 px-3 py-3 text-[12.5px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]"
               >
                 <span>{item.label}</span>
                 {item.children && <ChevronDown className="h-3.5 w-3.5 opacity-80" />}

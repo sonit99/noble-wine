@@ -11,15 +11,19 @@ import {
   BookOpen,
 } from "lucide-react";
 import { getNews, getProducts, getSiteConfig } from "@/lib/data";
+import { getServerLang } from "@/lib/lang-server";
+import { DICT } from "@/lib/i18n";
 import ProductCard from "@/components/ProductCard";
 import HeroBannerSlider from "@/components/HeroBannerSlider";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
   const config = getSiteConfig();
   const products = getProducts();
   const news = getNews();
+  const lang = await getServerLang();
+  const t = DICT[lang];
 
   const vangY = products.filter((p) => p.category === "vang-y").slice(0, 8);
   const vangPhap = products.filter((p) => p.category === "vang-phap").slice(0, 4);
@@ -29,61 +33,115 @@ export default function HomePage() {
     .slice(0, 4);
   const ruouManh = products.filter((p) => p.category === "ruou-manh").slice(0, 4);
 
-  const quickFilters = [
-    { label: "Dưới 500.000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
-    {
-      label: "500.000đ – 1 Triệu",
-      href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
-    },
-    {
-      label: "1 – 2 Triệu",
-      href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
-    },
-    { label: "Cao cấp trên 2 Triệu", href: "/danh-muc/tat-ca?minPrice=2000000" },
-    { label: "Vang Nồng Độ ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
-    { label: "Vang Trắng & Ngọt", href: "/danh-muc/tat-ca?type=vang-trang" },
-    { label: "Chai Lớn 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
-  ];
+  const quickFilters =
+    lang === "en"
+      ? [
+          { label: "Under 500,000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
+          {
+            label: "500,000đ – 1M",
+            href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
+          },
+          {
+            label: "1M – 2M",
+            href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
+          },
+          { label: "Luxury Over 2M", href: "/danh-muc/tat-ca?minPrice=2000000" },
+          { label: "High ABV ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
+          { label: "White & Sweet Wines", href: "/danh-muc/tat-ca?type=vang-trang" },
+          { label: "Magnum 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
+        ]
+      : [
+          { label: "Dưới 500.000đ", href: "/danh-muc/tat-ca?maxPrice=500000" },
+          {
+            label: "500.000đ – 1 Triệu",
+            href: "/danh-muc/tat-ca?minPrice=500000&maxPrice=1000000",
+          },
+          {
+            label: "1 – 2 Triệu",
+            href: "/danh-muc/tat-ca?minPrice=1000000&maxPrice=2000000",
+          },
+          { label: "Cao cấp trên 2 Triệu", href: "/danh-muc/tat-ca?minPrice=2000000" },
+          { label: "Vang Nồng Độ ≥ 15%", href: "/danh-muc/tat-ca?minAbv=15" },
+          { label: "Vang Trắng & Ngọt", href: "/danh-muc/tat-ca?type=vang-trang" },
+          { label: "Chai Lớn 1.5L – 3L", href: "/danh-muc/tat-ca?minVol=1500" },
+        ];
 
-  const sections = [
-    {
-      title: "Rượu Vang Ý Nhập Khẩu",
-      subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
-      href: "/danh-muc/vang-y",
-      items: vangY,
-    },
-    {
-      title: "Rượu Vang Pháp (Bordeaux & Saint-Émilion)",
-      subtitle: "Phân hạng Grand Cru & Grand Cru Classé trứ danh",
-      href: "/danh-muc/vang-phap",
-      items: vangPhap,
-    },
-    {
-      title: "Rượu Vang Chile",
-      subtitle: "Bộ sưu tập Esfuerzo Del Campo Cabernet Sauvignon",
-      href: "/danh-muc/vang-chile",
-      items: vangChile,
-    },
-    {
-      title: "Champagne & Rượu Vang Nổ",
-      subtitle: "Victoire Champagne Pháp & Collalto Prosecco Ý",
-      href: "/danh-muc/champagne-vang-no",
-      items: champagne,
-    },
-    {
-      title: "Rượu Mạnh & Whisky Tuyển Chọn",
-      subtitle: "Whisky Nhật Bản Matsui / Kurayoshi & Single Malt Scotland",
-      href: "/danh-muc/ruou-manh",
-      items: ruouManh,
-    },
-  ];
+  const sections =
+    lang === "en"
+      ? [
+          {
+            title: "Italian Wines",
+            subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
+            href: "/danh-muc/vang-y",
+            items: vangY,
+          },
+          {
+            title: "French Wines (Bordeaux & Saint-Émilion)",
+            subtitle: "Prestigious Grand Cru & Grand Cru Classé estates",
+            href: "/danh-muc/vang-phap",
+            items: vangPhap,
+          },
+          {
+            title: "Chilean Wines",
+            subtitle: "Esfuerzo Del Campo Cabernet Sauvignon Collection",
+            href: "/danh-muc/vang-chile",
+            items: vangChile,
+          },
+          {
+            title: "Champagne & Sparkling Wines",
+            subtitle: "Victoire Champagne (France) & Collalto Prosecco (Italy)",
+            href: "/danh-muc/champagne-vang-no",
+            items: champagne,
+          },
+          {
+            title: "Spirits & Fine Whisky",
+            subtitle: "Matsui / Kurayoshi Japanese Whisky & Scottish Single Malt",
+            href: "/danh-muc/ruou-manh",
+            items: ruouManh,
+          },
+        ]
+      : [
+          {
+            title: "Rượu Vang Ý Nhập Khẩu",
+            subtitle: "Primitivo di Manduria, Negroamaro, Amarone, Moscato D'Asti...",
+            href: "/danh-muc/vang-y",
+            items: vangY,
+          },
+          {
+            title: "Rượu Vang Pháp (Bordeaux & Saint-Émilion)",
+            subtitle: "Phân hạng Grand Cru & Grand Cru Classé trứ danh",
+            href: "/danh-muc/vang-phap",
+            items: vangPhap,
+          },
+          {
+            title: "Rượu Vang Chile",
+            subtitle: "Bộ sưu tập Esfuerzo Del Campo Cabernet Sauvignon",
+            href: "/danh-muc/vang-chile",
+            items: vangChile,
+          },
+          {
+            title: "Champagne & Rượu Vang Nổ",
+            subtitle: "Victoire Champagne Pháp & Collalto Prosecco Ý",
+            href: "/danh-muc/champagne-vang-no",
+            items: champagne,
+          },
+          {
+            title: "Rượu Mạnh & Whisky Tuyển Chọn",
+            subtitle: "Whisky Nhật Bản Matsui / Kurayoshi & Single Malt Scotland",
+            href: "/danh-muc/ruou-manh",
+            items: ruouManh,
+          },
+        ];
 
   return (
     <div>
-      {/* Hero Banner */}
-      <HeroBannerSlider banners={config.heroBanners} brandName={config.brandName} />
+      <HeroBannerSlider
+        banners={config.heroBanners}
+        brandName={config.brandName}
+        lang={lang}
+      />
 
-      {/* 4 Trust Badges (like ruoutot.net) */}
+      {/* 4 Trust Badges */}
       <section className="border-b border-gray-200 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-5 lg:grid-cols-4">
           <div className="flex items-center gap-3">
@@ -91,10 +149,8 @@ export default function HomePage() {
               <Truck className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">Giao hàng toàn quốc</div>
-              <div className="text-[11px] text-gray-500">
-                Giao nhanh nội thành Hà Nội &amp; TP.HCM
-              </div>
+              <div className="text-xs font-bold text-gray-900">{t.trust1Title}</div>
+              <div className="text-[11px] text-gray-500">{t.trust1Sub}</div>
             </div>
           </div>
 
@@ -103,10 +159,8 @@ export default function HomePage() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">Cam kết chính hãng 100%</div>
-              <div className="text-[11px] text-gray-500">
-                Đầy đủ tem nhãn, chứng từ nhập khẩu
-              </div>
+              <div className="text-xs font-bold text-gray-900">{t.trust2Title}</div>
+              <div className="text-[11px] text-gray-500">{t.trust2Sub}</div>
             </div>
           </div>
 
@@ -115,10 +169,8 @@ export default function HomePage() {
               <RefreshCw className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">Đổi trả linh hoạt</div>
-              <div className="text-[11px] text-gray-500">
-                Hỗ trợ đổi mới nếu có lỗi nhà sản xuất
-              </div>
+              <div className="text-xs font-bold text-gray-900">{t.trust3Title}</div>
+              <div className="text-[11px] text-gray-500">{t.trust3Sub}</div>
             </div>
           </div>
 
@@ -127,10 +179,8 @@ export default function HomePage() {
               <Headphones className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">Tư vấn 24/7</div>
-              <div className="text-[11px] text-gray-500">
-                Hotline &amp; Zalo chọn rượu theo ngân sách
-              </div>
+              <div className="text-xs font-bold text-gray-900">{t.trust4Title}</div>
+              <div className="text-[11px] text-gray-500">{t.trust4Sub}</div>
             </div>
           </div>
         </div>
@@ -141,13 +191,13 @@ export default function HomePage() {
         <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold uppercase tracking-wide text-gray-900">
-              Chọn nhanh theo tầm giá &amp; phong cách
+              {t.quickFilterTitle}
             </h2>
             <Link
               href="/danh-muc/tat-ca"
               className="text-xs font-semibold text-[#b30000] hover:underline"
             >
-              Xem toàn bộ {products.length} sản phẩm →
+              {t.viewAllProducts} {products.length} {t.productsUnit} →
             </Link>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -179,14 +229,14 @@ export default function HomePage() {
                 href={sec.href}
                 className="flex items-center gap-1 text-xs font-bold text-[#b30000] hover:underline"
               >
-                <span>Xem tất cả</span>
+                <span>{t.viewAll}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {sec.items.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} lang={lang} />
               ))}
             </div>
           </section>
@@ -198,14 +248,14 @@ export default function HomePage() {
             <div className="flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-[#b30000]" />
               <h2 className="text-lg font-extrabold uppercase text-gray-900">
-                Kiến Thức Đồ Uống &amp; Tin Tức
+                {t.newsSectionTitle}
               </h2>
             </div>
             <Link
               href="/tin-tuc"
               className="text-xs font-bold text-[#b30000] hover:underline"
             >
-              Xem tất cả →
+              {t.viewAll} →
             </Link>
           </div>
 
@@ -226,7 +276,7 @@ export default function HomePage() {
                   {article.excerpt}
                 </p>
                 <span className="mt-auto pt-3 text-xs font-semibold text-[#b30000]">
-                  Đọc tiếp →
+                  {t.readMore}
                 </span>
               </Link>
             ))}
@@ -237,11 +287,9 @@ export default function HomePage() {
         <section className="rounded-xl border border-gray-200 bg-white p-5 md:p-6">
           <div className="mb-5 border-b border-gray-200 pb-3">
             <h2 className="text-lg font-extrabold uppercase text-gray-900">
-              Hệ Thống Showroom {config.brandName}
+              {t.showroomSectionTitle} {config.brandName}
             </h2>
-            <p className="text-xs text-gray-500">
-              Quý khách mua hàng hoặc thử nếm trực tiếp có thể ghé chi nhánh gần nhất
-            </p>
+            <p className="text-xs text-gray-500">{t.showroomSectionSub}</p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

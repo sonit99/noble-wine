@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import { PhoneCall, CheckCircle2 } from "lucide-react";
+import { DICT, type Lang } from "@/lib/i18n";
 
 export default function ConsultationForm({
   productName,
   productSlug,
+  lang = "vi",
 }: {
   productName: string;
   productSlug: string;
+  lang?: Lang;
 }) {
+  const t = DICT[lang];
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
@@ -20,7 +24,11 @@ export default function ConsultationForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone.trim()) {
-      setError("Vui lòng nhập số điện thoại để nhân viên liên hệ.");
+      setError(
+        lang === "en"
+          ? "Please enter your phone number."
+          : "Vui lòng nhập số điện thoại để nhân viên liên hệ."
+      );
       return;
     }
     setSubmitting(true);
@@ -37,13 +45,17 @@ export default function ConsultationForm({
           note: note.trim() || `Quan tâm sản phẩm: ${productName}`,
         }),
       });
-      if (!res.ok) throw new Error("Gửi thất bại");
+      if (!res.ok) throw new Error("Failed");
       setDone(true);
       setName("");
       setPhone("");
       setNote("");
     } catch {
-      setError("Có lỗi xảy ra, vui lòng gọi trực tiếp Hotline.");
+      setError(
+        lang === "en"
+          ? "Submission error. Please call our Hotline directly."
+          : "Có lỗi xảy ra, vui lòng gọi trực tiếp Hotline."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -54,16 +66,14 @@ export default function ConsultationForm({
       <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
         <div className="flex items-center gap-2 font-bold">
           <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-          <span>Đã nhận yêu cầu tư vấn!</span>
+          <span>{t.formDoneTitle}</span>
         </div>
-        <p className="mt-1 text-xs">
-          Chuyên viên Noble Wine sẽ liên hệ lại với bạn trong ít phút (giờ làm việc).
-        </p>
+        <p className="mt-1 text-xs">{t.formDoneSub}</p>
         <button
           onClick={() => setDone(false)}
           className="mt-2 text-xs font-semibold text-emerald-700 underline"
         >
-          Gửi yêu cầu khác
+          {t.formSendAnother}
         </button>
       </div>
     );
@@ -76,14 +86,14 @@ export default function ConsultationForm({
     >
       <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase text-gray-800">
         <PhoneCall className="h-3.5 w-3.5 text-[#b30000]" />
-        <span>Để lại SĐT nhận báo giá &amp; tư vấn nhanh</span>
+        <span>{t.formTitle}</span>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Họ và tên (không bắt buộc)"
+          placeholder={t.formNamePlaceholder}
           className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
         />
         <input
@@ -91,7 +101,7 @@ export default function ConsultationForm({
           required
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="Số điện thoại *"
+          placeholder={t.formPhonePlaceholder}
           className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
         />
       </div>
@@ -100,7 +110,7 @@ export default function ConsultationForm({
           type="text"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Ghi chú (VD: Lấy 1 thùng, giao Hà Nội/HCM...)"
+          placeholder={t.formNotePlaceholder}
           className="flex-1 rounded border border-gray-300 bg-white px-3 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
         />
         <button
@@ -108,7 +118,7 @@ export default function ConsultationForm({
           disabled={submitting}
           className="shrink-0 rounded bg-gray-900 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#b30000] disabled:opacity-60"
         >
-          {submitting ? "Đang gửi..." : "Gửi SĐT"}
+          {submitting ? t.formSubmitting : t.formSubmit}
         </button>
       </div>
       {error && <p className="mt-1.5 text-xs text-red-600">{error}</p>}

@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, MessageCircle, Wine } from "lucide-react";
 import type { SiteConfig } from "@/types";
+import { CATEGORY_LABELS_I18N, DICT, type Lang } from "@/lib/i18n";
 
-export default function Footer({ config }: { config: SiteConfig }) {
+export default function Footer({
+  config,
+  lang = "vi",
+}: {
+  config: SiteConfig;
+  lang?: Lang;
+}) {
+  const t = DICT[lang];
+  const catLabels = CATEGORY_LABELS_I18N[lang];
+
   return (
     <>
       <footer className="mt-12 border-t-4 border-[#b30000] bg-[#1a1a1a] text-gray-300 pb-20 lg:pb-0">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1: Company Info */}
           <div>
             {config.logoUrl ? (
               <div className="mb-4 flex items-center gap-3">
@@ -29,7 +38,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
               </div>
             )}
             <p className="text-sm font-semibold text-white">{config.companyName}</p>
-            <p className="mt-1 text-xs text-amber-300">{config.taxNote}</p>
+            <p className="mt-1 text-xs text-amber-300">{t.taxNote}</p>
             <div className="mt-4 space-y-2.5 text-xs">
               {config.showrooms.map((s) => (
                 <div key={s.id} className="flex items-start gap-2">
@@ -53,91 +62,96 @@ export default function Footer({ config }: { config: SiteConfig }) {
             </div>
           </div>
 
-          {/* Column 2: Categories */}
           <div>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Danh Mục Rượu
+              {t.footerCatHeading}
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/danh-muc/vang-y" className="hover:text-white">
-                  Rượu Vang Ý Nhập Khẩu
+                  {catLabels["vang-y"]}
                 </Link>
               </li>
               <li>
                 <Link href="/danh-muc/vang-phap" className="hover:text-white">
-                  Rượu Vang Pháp (Grand Cru)
+                  {catLabels["vang-phap"]}
                 </Link>
               </li>
               <li>
                 <Link href="/danh-muc/vang-chile" className="hover:text-white">
-                  Rượu Vang Chile
+                  {catLabels["vang-chile"]}
                 </Link>
               </li>
               <li>
                 <Link href="/danh-muc/champagne-vang-no" className="hover:text-white">
-                  Champagne &amp; Vang Nổ Prosecco
+                  {catLabels["champagne-vang-no"]}
                 </Link>
               </li>
               <li>
                 <Link href="/danh-muc/ruou-manh" className="hover:text-white">
-                  Rượu Mạnh / Whisky Nhật &amp; Scotland
+                  {catLabels["ruou-manh"]}
                 </Link>
               </li>
               <li>
                 <Link href="/danh-muc/qua-tang" className="hover:text-white">
-                  Hộp Quà &amp; Quà Tặng Doanh Nghiệp
+                  {catLabels["qua-tang"]}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Policies */}
           <div>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Chính Sách &amp; Quy Định
+              {t.footerPolicyHeading}
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/chinh-sach/gioi-thieu" className="hover:text-white">
-                  Giới thiệu Noble Wine
+                  {lang === "en" ? "About Noble Wine" : "Giới thiệu Noble Wine"}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach/huong-dan-dat-hang" className="hover:text-white">
-                  Hướng dẫn đặt hàng &amp; thanh toán
+                  {lang === "en"
+                    ? "Ordering & Payment Guide"
+                    : "Hướng dẫn đặt hàng & thanh toán"}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach/van-chuyen" className="hover:text-white">
-                  Chính sách vận chuyển &amp; giao nhận
+                  {lang === "en"
+                    ? "Shipping & Delivery Policy"
+                    : "Chính sách vận chuyển & giao nhận"}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach/doi-tra" className="hover:text-white">
-                  Chính sách đổi trả &amp; bảo hành
+                  {lang === "en"
+                    ? "Return & Warranty Policy"
+                    : "Chính sách đổi trả & bảo hành"}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach/bao-mat" className="hover:text-white">
-                  Chính sách bảo mật thông tin
+                  {lang === "en" ? "Privacy Policy" : "Chính sách bảo mật thông tin"}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach/dieu-kien-giao-dich" className="hover:text-white">
-                  Điều kiện giao dịch chung (18+)
+                  {lang === "en"
+                    ? "Terms & Age Policy (18+)"
+                    : "Điều kiện giao dịch chung (18+)"}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Support & Legal */}
           <div>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Tư Vấn &amp; Kết Nối
+              {t.footerSupportHeading}
             </h3>
             <p className="text-xs leading-relaxed text-gray-400">
-              Quý khách cần tư vấn chọn rượu theo ngân sách, tiệc cưới, tiếp khách hoặc đặt số lượng lớn vui lòng liên hệ trực tiếp Zalo / Hotline.
+              {t.footerSupportDesc}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a
@@ -152,11 +166,11 @@ export default function Footer({ config }: { config: SiteConfig }) {
                 href={`tel:${config.hotline1.replace(/\s+/g, "")}`}
                 className="rounded bg-[#b30000] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#880000]"
               >
-                Gọi: {config.hotline1}
+                {lang === "en" ? "Call" : "Gọi"}: {config.hotline1}
               </a>
             </div>
             <div className="mt-4 rounded border border-gray-700 bg-black/30 p-3 text-[11px] leading-relaxed text-amber-200/90">
-              {config.legalNotice}
+              {t.legalNotice}
             </div>
           </div>
         </div>
@@ -166,7 +180,6 @@ export default function Footer({ config }: { config: SiteConfig }) {
         </div>
       </footer>
 
-      {/* Floating Desktop Contact Buttons (like ruoutot.net) */}
       <div className="fixed bottom-6 right-5 z-40 hidden flex-col gap-2.5 lg:flex">
         <a
           href={config.zaloUrl}
@@ -175,7 +188,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
           className="flex items-center gap-2 rounded-full bg-[#0068ff] px-4 py-2.5 text-xs font-bold text-white shadow-lg transition hover:scale-105"
         >
           <MessageCircle className="h-4 w-4" />
-          <span>Chat Zalo</span>
+          <span>{t.chatZalo}</span>
         </a>
         <a
           href={`tel:${config.hotline1.replace(/\s+/g, "")}`}
@@ -186,14 +199,13 @@ export default function Footer({ config }: { config: SiteConfig }) {
         </a>
       </div>
 
-      {/* Mobile Bottom Fixed Bar (like ruoutot.net) */}
       <div className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 border-t border-gray-200 bg-white py-2 text-center text-[11px] font-semibold shadow-lg lg:hidden">
         <a
           href={`tel:${config.hotline1.replace(/\s+/g, "")}`}
           className="flex flex-col items-center gap-0.5 text-[#b30000]"
         >
           <Phone className="h-4 w-4" />
-          <span>Gọi Hotline</span>
+          <span>{t.callHotline}</span>
         </a>
         <a
           href={config.zaloUrl}
@@ -202,14 +214,14 @@ export default function Footer({ config }: { config: SiteConfig }) {
           className="flex flex-col items-center gap-0.5 text-[#0068ff]"
         >
           <MessageCircle className="h-4 w-4" />
-          <span>Chat Zalo</span>
+          <span>{t.chatZalo}</span>
         </a>
         <Link
           href="/lien-he"
           className="flex flex-col items-center gap-0.5 text-gray-700"
         >
           <MapPin className="h-4 w-4" />
-          <span>Showroom</span>
+          <span>{t.showroom}</span>
         </Link>
       </div>
     </>
