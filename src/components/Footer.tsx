@@ -10,11 +10,16 @@ export default function Footer({ config }: { config: SiteConfig }) {
           {/* Column 1: Company Info */}
           <div>
             {config.logoUrl ? (
-              <img
-                src={config.logoUrl}
-                alt={config.brandName}
-                className="mb-4 h-12 w-auto object-contain brightness-110"
-              />
+              <div className="mb-4 flex items-center gap-3">
+                <img
+                  src={config.logoUrl}
+                  alt={config.brandName}
+                  className="h-12 w-12 rounded-full bg-white object-contain p-0.5"
+                />
+                <span className="text-lg font-extrabold tracking-wider text-white">
+                  {config.brandName}
+                </span>
+              </div>
             ) : (
               <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-dashed border-gray-600 px-3 py-2">
                 <Wine className="h-5 w-5 text-[#e53935]" />

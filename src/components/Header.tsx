@@ -160,11 +160,21 @@ export default function Header({ config, products }: Props) {
         {/* Logo / Placeholder */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           {config.logoUrl ? (
-            <img
-              src={config.logoUrl}
-              alt={config.brandName}
-              className="h-12 w-auto object-contain"
-            />
+            <div className="flex items-center gap-2.5">
+              <img
+                src={config.logoUrl}
+                alt={config.brandName}
+                className="h-12 w-12 rounded-full object-contain bg-white"
+              />
+              <div className="hidden sm:block leading-tight">
+                <div className="text-base font-extrabold tracking-wider text-[#b30000]">
+                  {config.brandName}
+                </div>
+                <div className="text-[10px] font-medium text-gray-500">
+                  Rượu Vang Nhập Khẩu
+                </div>
+              </div>
+            </div>
           ) : (
             <div className="flex items-center gap-2.5 rounded-lg border border-dashed border-[#b30000]/50 bg-[#fff0f0]/60 px-3 py-1.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#b30000] bg-white text-[#b30000]">
