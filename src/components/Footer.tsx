@@ -96,6 +96,11 @@ export default function Footer({
                 </Link>
               </li>
               <li>
+                <Link href="/danh-muc/phu-kien" className="hover:text-white">
+                  {catLabels["phu-kien"]}
+                </Link>
+              </li>
+              <li>
                 <Link href="/danh-muc/qua-tang" className="hover:text-white">
                   {catLabels["qua-tang"]}
                 </Link>

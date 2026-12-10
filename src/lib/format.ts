@@ -14,10 +14,12 @@ export function slugify(text: string): string {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   "tat-ca": "Tất cả sản phẩm",
+  "ruou-vang": "Rượu Vang",
   "vang-y": "Rượu Vang Ý",
   "vang-phap": "Rượu Vang Pháp",
   "vang-chile": "Rượu Vang Chile",
   "champagne-vang-no": "Champagne & Vang Nổ",
-  "ruou-manh": "Rượu Mạnh / Whisky",
+  "ruou-manh": "Rượu Mạnh",
+  "phu-kien": "Phụ Kiện Rượu Vang",
   "qua-tang": "Hộp Quà & Quà Tặng",
 };

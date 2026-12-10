@@ -4,6 +4,7 @@ export type ProductCategory =
   | "vang-chile"
   | "champagne-vang-no"
   | "ruou-manh"
+  | "phu-kien"
   | "qua-tang";
 
 export type StockStatus = "in_stock" | "low_stock" | "out_of_stock";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, Gift } from "lucide-react";
-import { getProducts } from "@/lib/data";
+import { getProducts, getSiteConfig } from "@/lib/data";
 import { getServerLang } from "@/lib/lang-server";
 import { CATEGORY_LABELS_I18N, DICT } from "@/lib/i18n";
 import CatalogClient from "@/components/CatalogClient";
@@ -17,6 +17,7 @@ export default async function CategoryPage({
   const { slug } = await params;
   const sp = await searchParams;
   const products = getProducts();
+  const config = getSiteConfig();
   const lang = await getServerLang();
   const t = DICT[lang];
 
@@ -57,7 +58,7 @@ export default async function CategoryPage({
         ) : (
           <p className="mt-1 text-xs text-gray-600 md:text-sm">
             {lang === "en"
-              ? "Authentic imported wines & spirits from Noble Wine. Use the filters below or contact our Hotline for best retail and wholesale pricing."
+              ? "Authentic imported wines, spirits & accessories from Noble Wine. Use the filters below or contact our Hotline for best retail and wholesale pricing."
               : "Sản phẩm nhập khẩu chính hãng từ bảng báo giá Noble Wine. Quý khách vui lòng sử dụng bộ lọc bên dưới hoặc liên hệ Hotline để được tư vấn giá sỉ/lẻ tốt nhất."}
           </p>
         )}
@@ -67,9 +68,12 @@ export default async function CategoryPage({
         products={products}
         categorySlug={slug}
         lang={lang}
+        zaloUrl={config.zaloUrl}
+        hotline={config.hotline1}
         initialQuery={getStr("q")}
         initialCountry={getStr("country")}
         initialType={getStr("type")}
+        initialGrape={getStr("grape")}
         initialMinPrice={getNum("minPrice")}
         initialMaxPrice={getNum("maxPrice")}
         initialMinVol={getNum("minVol")}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { SlidersHorizontal, RotateCcw, Search } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { SlidersHorizontal, RotateCcw, Search, MessageCircle, Phone } from "lucide-react";
 import type { Product } from "@/types";
 import { DICT, translateCountry, type Lang } from "@/lib/i18n";
 import ProductCard from "./ProductCard";
@@ -10,22 +10,83 @@ interface Props {
   products: Product[];
   categorySlug: string;
   lang: Lang;
+  zaloUrl?: string;
+  hotline?: string;
   initialQuery?: string;
   initialCountry?: string;
   initialType?: string;
+  initialGrape?: string;
   initialMinPrice?: number;
   initialMaxPrice?: number;
   initialMinVol?: number;
   initialMinAbv?: number;
 }
 
+const WINE_CATEGORIES = new Set([
+  "vang-y",
+  "vang-phap",
+  "vang-chile",
+  "champagne-vang-no",
+]);
+
+const ALL_MENU_COUNTRIES = [
+  "Ý",
+  "Pháp",
+  "Chile",
+  "Tây Ban Nha",
+  "Bồ Đào Nha",
+  "Úc",
+  "New Zealand",
+  "Mỹ",
+  "Argentina",
+  "Nam Phi",
+  "Đức",
+  "Hungary",
+  "Nga",
+  "Việt Nam",
+  "Nhật Bản",
+  "Scotland",
+  "Ireland",
+  "Đài Loan",
+  "Canada",
+];
+
+const ALL_MENU_GRAPES = [
+  "Cabernet Sauvignon",
+  "Merlot",
+  "Carmenere",
+  "Cabernet Franc",
+  "Syrah",
+  "Pinot Noir",
+  "Primitivo",
+  "Negroamaro",
+  "Montepulciano",
+  "Sangiovese",
+  "Malbec",
+  "Chardonnay",
+  "Sauvignon Blanc",
+  "Riesling",
+  "Moscato",
+];
+
+function computePriceRange(min?: number, max?: number): string {
+  if (max === 500000) return "under-500";
+  if (min === 500000 && max === 1000000) return "500-1000";
+  if (min === 1000000 && max === 2000000) return "1000-2000";
+  if (min === 2000000) return "over-2000";
+  return "";
+}
+
 export default function CatalogClient({
   products,
   categorySlug,
   lang,
+  zaloUrl = "https://zalo.me/0914883779",
+  hotline = "0914 883 779",
   initialQuery = "",
   initialCountry = "",
   initialType = "",
+  initialGrape = "",
   initialMinPrice,
   initialMaxPrice,
   initialMinVol,
@@ -35,13 +96,10 @@ export default function CatalogClient({
   const [search, setSearch] = useState(initialQuery);
   const [country, setCountry] = useState(initialCountry);
   const [wineType, setWineType] = useState(initialType);
-  const [priceRange, setPriceRange] = useState<string>(() => {
-    if (initialMaxPrice === 500000) return "under-500";
-    if (initialMinPrice === 500000 && initialMaxPrice === 1000000) return "500-1000";
-    if (initialMinPrice === 1000000 && initialMaxPrice === 2000000) return "1000-2000";
-    if (initialMinPrice === 2000000) return "over-2000";
-    return "";
-  });
+  const [grape, setGrape] = useState(initialGrape);
+  const [priceRange, setPriceRange] = useState<string>(() =>
+    computePriceRange(initialMinPrice, initialMaxPrice)
+  );
   const [volumeFilter, setVolumeFilter] = useState<string>(
     initialMinVol ? String(initialMinVol) : ""
   );
@@ -51,14 +109,37 @@ export default function CatalogClient({
   const [sortBy, setSortBy] = useState<string>("default");
   const [showMobileFilter, setShowMobileFilter] = useState(false);
 
-  const countries = useMemo(
-    () => Array.from(new Set(products.map((p) => p.country))).sort(),
-    [products]
-  );
+  // Sync state when navigating between Mega-menu links
+  useEffect(() => {
+    setSearch(initialQuery);
+    setCountry(initialCountry);
+    setWineType(initialType);
+    setGrape(initialGrape);
+    setPriceRange(computePriceRange(initialMinPrice, initialMaxPrice));
+    setVolumeFilter(initialMinVol ? String(initialMinVol) : "");
+    setMinAbv(initialMinAbv ? String(initialMinAbv) : "");
+  }, [
+    categorySlug,
+    initialQuery,
+    initialCountry,
+    initialType,
+    initialGrape,
+    initialMinPrice,
+    initialMaxPrice,
+    initialMinVol,
+    initialMinAbv,
+  ]);
+
+  const countries = useMemo(() => {
+    const set = new Set([...ALL_MENU_COUNTRIES, ...products.map((p) => p.country)]);
+    return Array.from(set);
+  }, [products]);
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => {
-      if (
+      if (categorySlug === "ruou-vang") {
+        if (!WINE_CATEGORIES.has(p.category)) return false;
+      } else if (
         categorySlug !== "tat-ca" &&
         categorySlug !== "qua-tang" &&
         p.category !== categorySlug
@@ -83,15 +164,37 @@ export default function CatalogClient({
 
       if (country && p.country !== country) return false;
 
+      if (grape) {
+        const g = (p.grape || "").toLowerCase();
+        const n = p.name.toLowerCase();
+        if (!g.includes(grape.toLowerCase()) && !n.includes(grape.toLowerCase())) {
+          return false;
+        }
+      }
+
       if (wineType) {
         const wt = p.wineType.toLowerCase();
         if (wineType === "vang-do" && !wt.includes("vang đỏ")) return false;
         if (wineType === "vang-trang" && !wt.includes("vang trắng")) return false;
+        if (wineType === "vang-hong" && !wt.includes("hồng") && !wt.includes("rose"))
+          return false;
         if (wineType === "vang-ngot" && !wt.includes("ngọt")) return false;
-        if (wineType === "organic" && !wt.includes("organic")) return false;
+        if (wineType === "champagne" && !wt.includes("champagne")) return false;
         if (wineType === "vang-no" && !wt.includes("champagne") && !wt.includes("vang nổ"))
           return false;
+        if (wineType === "cuong-hoa" && !wt.includes("cường hóa")) return false;
+        if (wineType === "khong-do" && p.abv > 0.5) return false;
+        if (wineType === "vang-tuoi" && !wt.includes("tươi")) return false;
+        if (wineType === "organic" && !wt.includes("organic")) return false;
         if (wineType === "whisky" && !wt.includes("whisky")) return false;
+        if (wineType === "single-malt" && !wt.includes("single malt")) return false;
+        if (wineType === "cognac" && !wt.includes("cognac")) return false;
+        if (wineType === "brandy" && !wt.includes("brandy")) return false;
+        if (wineType === "vodka" && !wt.includes("vodka")) return false;
+        if (wineType === "gin" && !wt.includes("gin")) return false;
+        if (wineType === "rum" && !wt.includes("rum")) return false;
+        if (wineType === "tequila" && !wt.includes("tequila")) return false;
+        if (wineType === "sake" && !wt.includes("sake")) return false;
       }
 
       if (priceRange === "under-500" && p.price >= 500000) return false;
@@ -124,6 +227,7 @@ export default function CatalogClient({
     categorySlug,
     search,
     country,
+    grape,
     wineType,
     priceRange,
     volumeFilter,
@@ -134,6 +238,7 @@ export default function CatalogClient({
   const resetFilters = () => {
     setSearch("");
     setCountry("");
+    setGrape("");
     setWineType("");
     setPriceRange("");
     setVolumeFilter("");
@@ -161,7 +266,7 @@ export default function CatalogClient({
           showMobileFilter ? "block" : "hidden lg:block"
         }`}
       >
-        <div className="sticky top-24 space-y-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="sticky top-24 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <h2 className="flex items-center gap-2 text-sm font-bold uppercase text-gray-900">
               <SlidersHorizontal className="h-4 w-4 text-[#b30000]" />
@@ -222,10 +327,38 @@ export default function CatalogClient({
               <option value="">{t.allTypes}</option>
               <option value="vang-do">{lang === "en" ? "Red Wine" : "Vang đỏ"}</option>
               <option value="vang-trang">{lang === "en" ? "White Wine" : "Vang trắng"}</option>
+              <option value="vang-hong">{lang === "en" ? "Rosé Wine" : "Vang hồng"}</option>
               <option value="vang-ngot">{lang === "en" ? "Sweet Wine" : "Vang ngọt"}</option>
+              <option value="champagne">Champagne</option>
+              <option value="vang-no">{lang === "en" ? "Sparkling Wine" : "Vang nổ"}</option>
               <option value="organic">{lang === "en" ? "Organic Wine" : "Vang Organic"}</option>
-              <option value="vang-no">Champagne / Sparkling</option>
-              <option value="whisky">Whisky / Spirits</option>
+              <option value="single-malt">Single Malt Whisky</option>
+              <option value="whisky">Whisky</option>
+              <option value="cognac">Cognac</option>
+              <option value="brandy">Brandy</option>
+              <option value="vodka">Vodka</option>
+              <option value="gin">Gin</option>
+              <option value="rum">Rum</option>
+              <option value="tequila">Tequila</option>
+              <option value="sake">Sake</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-gray-700">
+              {t.grapeLabel}
+            </label>
+            <select
+              value={grape}
+              onChange={(e) => setGrape(e.target.value)}
+              className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs focus:border-[#b30000] focus:outline-none"
+            >
+              <option value="">{t.allGrapes}</option>
+              {ALL_MENU_GRAPES.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -314,16 +447,35 @@ export default function CatalogClient({
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-gray-300 bg-white p-12 text-center">
-            <p className="text-sm font-semibold text-gray-700">
-              {t.noProductsFound}
+          <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
+            <p className="text-sm font-bold text-gray-800">{t.noProductsFound}</p>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-gray-600">
+              {t.emptyCategorySub}
             </p>
-            <button
-              onClick={resetFilters}
-              className="mt-3 rounded-lg bg-[#b30000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#880000]"
-            >
-              {t.clearFilterBtn}
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0068ff] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>{t.chatZalo}</span>
+              </a>
+              <a
+                href={`tel:${hotline.replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#b30000] px-4 py-2 text-xs font-bold text-white hover:bg-[#880000]"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                <span>{hotline}</span>
+              </a>
+              <button
+                onClick={resetFilters}
+                className="rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+              >
+                {t.clearFilterBtn}
+              </button>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
