@@ -20,16 +20,56 @@
       "title": "BỘ SƯU TẬP RƯỢU VANG & WHISKY NHẬP KHẨU CHÍNH HÃNG",
       "subtitle": "Tuyển chọn tinh hoa vang Ý, vang Pháp Grand Cru, vang Chile, Champagne & Whisky Nhật Bản - Scotland.",
       "ctaText": "Khám phá danh mục",
-      "ctaHref": "/danh-muc/tat-ca",
-      "imageUrl": ""
+      "ctaHref": "/danh-muc/ruou-vang",
+      "imageUrl": "/images/banners/1.png"
     },
     {
       "id": "banner-2",
+      "title": "CHAMPAGNE PHÁP, PROSECCO Ý & WHISKY NHẬT BẢN",
+      "subtitle": "Thăng hoa mọi buổi tiệc với Victoire Champagne, Collalto Prosecco & tuyệt phẩm Matsui The Kurayoshi.",
+      "ctaText": "Xem Champagne & Whisky",
+      "ctaHref": "/danh-muc/champagne-vang-no",
+      "imageUrl": "/images/banners/3.png"
+    },
+    {
+      "id": "banner-3",
       "title": "QUÀ TẶNG DOANH NGHIỆP & HỘP QUÀ RƯỢU VANG CAO CẤP",
       "subtitle": "Thiết kế hộp quà sang trọng theo ngân sách, hỗ trợ xuất hóa đơn VAT & giao hàng tận nơi toàn quốc.",
       "ctaText": "Xem giải pháp quà tặng",
       "ctaHref": "/danh-muc/qua-tang",
-      "imageUrl": ""
+      "imageUrl": "/images/banners/4.png"
+    },
+    {
+      "id": "banner-4",
+      "title": "VANG Ý PRIMITIVO DI MANDURIA THƯỢNG HẠNG",
+      "subtitle": "Hương vị đậm đà từ vùng Puglia — Colosseum, Roi Viola, 100 Essenza, Argivo Riserva.",
+      "ctaText": "Khám phá Vang Ý",
+      "ctaHref": "/danh-muc/vang-y",
+      "imageUrl": "/images/banners/5.png"
+    },
+    {
+      "id": "banner-5",
+      "title": "VANG PHÁP SAINT-ÉMILION GRAND CRU",
+      "subtitle": "Tinh hoa lâu đài Bordeaux cổ điển dành cho tiếp khách VIP & sưu tầm.",
+      "ctaText": "Khám phá Vang Pháp",
+      "ctaHref": "/danh-muc/vang-phap",
+      "imageUrl": "/images/banners/6.png"
+    },
+    {
+      "id": "banner-6",
+      "title": "WHISKY NHẬT BẢN & SINGLE MALT SCOTLAND",
+      "subtitle": "Matsui Shuzo The Kurayoshi 12Y - 18Y, Sakura Cask & Glen Turner Highland.",
+      "ctaText": "Xem Rượu Mạnh",
+      "ctaHref": "/danh-muc/ruou-manh",
+      "imageUrl": "/images/banners/7.png"
+    },
+    {
+      "id": "banner-7",
+      "title": "VANG CHILE ESFUERZO DEL CAMPO",
+      "subtitle": "Đầy đủ phân hạng từ phổ thông đến Reserva, Gran Reserva & Family Reserva.",
+      "ctaText": "Khám phá Vang Chile",
+      "ctaHref": "/danh-muc/vang-chile",
+      "imageUrl": "/images/banners/8.png"
     }
   ],
   "showrooms": [
