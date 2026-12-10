@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   Phone,
@@ -43,6 +43,7 @@ interface NavItem {
 
 export default function Header({ config, products, lang }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const t = DICT[lang];
   const catLabels = CATEGORY_LABELS_I18N[lang];
 
@@ -549,21 +550,31 @@ export default function Header({ config, products, lang }: Props) {
 
       {/* Desktop Mega-Menu */}
       <nav className="relative hidden bg-[#b30000] text-white lg:block">
-        <div className="mx-auto flex max-w-7xl items-center px-4">
-          {navItems.map((item) => (
-            <div
-              key={item.label}
-              className={`group ${item.megaColumns ? "static" : "relative"}`}
-            >
-              <Link
-                href={item.href}
-                className="flex items-center gap-1 whitespace-nowrap px-3.5 py-3 text-[12.5px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]"
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-1 px-4 xl:gap-2">
+          {navItems.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+
+            return (
+              <div
+                key={item.label}
+                className={`group ${item.megaColumns ? "static" : "relative"}`}
               >
-                <span>{item.label}</span>
-                {(item.megaColumns || item.children) && (
-                  <ChevronDown className="h-3.5 w-3.5 opacity-85" />
-                )}
-              </Link>
+                <Link
+                  href={item.href}
+                  className={`relative flex items-center gap-1 whitespace-nowrap px-3.5 py-3 text-[12.5px] font-semibold uppercase tracking-wide transition hover:bg-[#880000]/70 xl:px-4 after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-amber-400 after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
+                    isActive
+                      ? "text-amber-200 after:scale-x-100"
+                      : "after:scale-x-0"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {(item.megaColumns || item.children) && (
+                    <ChevronDown className="h-3.5 w-3.5 opacity-85" />
+                  )}
+                </Link>
 
               {/* 3-Column Full-Width Mega Menu (matching screenshot 1) */}
               {item.megaColumns && (
@@ -607,7 +618,8 @@ export default function Header({ config, products, lang }: Props) {
                 </div>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       </nav>
 
